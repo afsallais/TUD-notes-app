@@ -1,0 +1,794 @@
+{
+ "source": "https://microelectronics.tudelft.nl/People/",
+ "groups": [
+  {
+   "id": "be",
+   "name": "Bioelectronics",
+   "short": "BE",
+   "site": "http://bioelectronics.tudelft.nl",
+   "about": "Circuits and systems for monitoring, diagnosing and treating cortical, neural, cardiac and muscular disorders with electroceuticals"
+  },
+  {
+   "id": "ectm",
+   "name": "Electronic Components, Technology and Materials",
+   "short": "ECTM",
+   "site": "http://ectm.tudelft.nl/",
+   "about": "Innovative devices, device integration, advanced materials and microsystems"
+  },
+  {
+   "id": "eee",
+   "name": "Electrical Engineering Education",
+   "short": "EEE",
+   "site": "http://microelectronics.tudelft.nl/eee",
+   "about": "Teaching and learning in the Electrical Engineering programme"
+  },
+  {
+   "id": "ei",
+   "name": "Electronic Instrumentation",
+   "short": "EI",
+   "site": "http://ei.tudelft.nl/",
+   "about": "Electronic instrumentation, VLSI sensors and ADCs"
+  },
+  {
+   "id": "elca",
+   "name": "Electronic Circuits and Architectures",
+   "short": "ELCA",
+   "site": "http://elca.tudelft.nl",
+   "about": "Electronics circuit design"
+  },
+  {
+   "id": "ms3",
+   "name": "Microwave Sensing, Signals and Systems",
+   "short": "MS3",
+   "site": "http://radar.tudelft.nl",
+   "about": "Wireless systems for remote sensing and navigation, including microwave and radar"
+  },
+  {
+   "id": "sps",
+   "name": "Signal Processing Systems",
+   "short": "SPS",
+   "site": "https://sps.ewi.tudelft.nl",
+   "about": "Signal processing theory and its system applications"
+  },
+  {
+   "id": "thz",
+   "name": "Terahertz Sensing",
+   "short": "THz",
+   "site": "http://terahertz.tudelft.nl",
+   "about": "THz ultra-wideband front-ends and antenna architectures for THz sensing instruments"
+  }
+ ],
+ "faculty": [
+  {
+   "id": 4,
+   "group": "be",
+   "name": "Wouter Serdijn",
+   "role": "Professor, chair",
+   "focus": "Circuits and systems for wearable and implantable medical devices, bioelectronic medicine",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=4",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=4"
+  },
+  {
+   "id": 127,
+   "group": "be",
+   "name": "Paddy French",
+   "role": "Professor",
+   "focus": "Biomedical devices, sensor technology",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=127",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=127"
+  },
+  {
+   "id": 1084,
+   "group": "be",
+   "name": "Johan Frijns",
+   "role": "Professor",
+   "focus": "Electrical stimulation of the nervous system",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1084",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1084"
+  },
+  {
+   "id": 678,
+   "group": "be",
+   "name": "Frans Widdershoven",
+   "role": "Part-time professor",
+   "focus": "CMOS sensors, biosensors, IC design",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=678",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=678"
+  },
+  {
+   "id": 874,
+   "group": "be",
+   "name": "Leon Abelmann",
+   "role": "Associate professor",
+   "focus": "Magnetism, nanotechnology, MEMS",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=874",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=874"
+  },
+  {
+   "id": 628,
+   "group": "be",
+   "name": "Tiago Costa",
+   "role": "Associate professor",
+   "focus": "Mixed-signal design, neuroelectronics, focused ultrasound",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=628",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=628"
+  },
+  {
+   "id": 372,
+   "group": "be",
+   "name": "Vasiliki Giagka",
+   "role": "Associate professor",
+   "focus": "Implantable devices, analog and mixed-signal ICs for biomedical applications",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=372",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=372"
+  },
+  {
+   "id": 915,
+   "group": "be",
+   "name": "Achilleas Savva",
+   "role": "Assistant professor",
+   "focus": "Organic optoelectronics for bioelectronics, 3D stem-cell models",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=915",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=915"
+  },
+  {
+   "id": 690,
+   "group": "be",
+   "name": "Dante Muratore",
+   "role": "Guest assistant professor",
+   "focus": "Low-power analog, RF and mixed-signal design, implantable brain-computer interfaces",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=690",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=690"
+  },
+  {
+   "id": 940,
+   "group": "be",
+   "name": "Yao-Hong Liu",
+   "role": "Guest assistant professor",
+   "focus": "Low-power mixed-signal design, brain-computer interfaces, neuromorphic electronics",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=940",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=940"
+  },
+  {
+   "id": 1086,
+   "group": "be",
+   "name": "Bert Monna",
+   "role": "Guest assistant professor",
+   "focus": "",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1086",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1086"
+  },
+  {
+   "id": 515,
+   "group": "ectm",
+   "name": "Willem van Driel",
+   "role": "Professor, department head",
+   "focus": "Reliability and physics of failure in microelectronics",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=515",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=515"
+  },
+  {
+   "id": 214,
+   "group": "ectm",
+   "name": "GuoQi Zhang",
+   "role": "Professor",
+   "focus": "Heterogeneous integration, 2D materials, wide-bandgap sensors",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=214",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=214"
+  },
+  {
+   "id": 1122,
+   "group": "ectm",
+   "name": "Daniël Pijnappels",
+   "role": "Part-time professor",
+   "focus": "Translational cardiology",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1122",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1122"
+  },
+  {
+   "id": 131,
+   "group": "ectm",
+   "name": "Lina Sarro",
+   "role": "Part-time professor",
+   "focus": "Silicon MEMS, organ-on-chip",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=131",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=131"
+  },
+  {
+   "id": 514,
+   "group": "ectm",
+   "name": "Massimo Mastrangeli",
+   "role": "Associate professor",
+   "focus": "Organ-on-chip, micro/nanosystem assembly",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=514",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=514"
+  },
+  {
+   "id": 856,
+   "group": "ectm",
+   "name": "Qinwen Fan",
+   "role": "Associate professor",
+   "focus": "Precision analog ICs, audio amplifiers, power management",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=856",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=856"
+  },
+  {
+   "id": 207,
+   "group": "ectm",
+   "name": "Sten Vollebregt",
+   "role": "Associate professor",
+   "focus": "Graphene, carbon nanotubes, sensors",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=207",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=207"
+  },
+  {
+   "id": 801,
+   "group": "ectm",
+   "name": "Clementine Boutry",
+   "role": "Assistant professor",
+   "focus": "Biodegradable electronics and microsystems",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=801",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=801"
+  },
+  {
+   "id": 1170,
+   "group": "ectm",
+   "name": "Michiel van Soestbergen",
+   "role": "Part-time assistant professor",
+   "focus": "Thermo-mechanical degradation, multi-physics simulation",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1170",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1170"
+  },
+  {
+   "id": 780,
+   "group": "eee",
+   "name": "İlke Ercan",
+   "role": "Associate professor, chair",
+   "focus": "Nanocomputing, emerging electronics, energy limits",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=780",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=780"
+  },
+  {
+   "id": 24,
+   "group": "eee",
+   "name": "Ioan Lager",
+   "role": "Associate professor",
+   "focus": "Computational electromagnetics, antennas",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=24",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=24"
+  },
+  {
+   "id": 738,
+   "group": "eee",
+   "name": "Bahareh Abdi",
+   "role": "Assistant professor",
+   "focus": "Electrical engineering education",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=738",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=738"
+  },
+  {
+   "id": 538,
+   "group": "eee",
+   "name": "Seyedmahdi Izadkhast",
+   "role": "Assistant professor",
+   "focus": "Energy storage and conversion for smart grids",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=538",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=538"
+  },
+  {
+   "id": 997,
+   "group": "eee",
+   "name": "Hany Bastawrous",
+   "role": "Principal educator",
+   "focus": "",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=997",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=997"
+  },
+  {
+   "id": 6,
+   "group": "ei",
+   "name": "Kofi Makinwa",
+   "role": "Professor, chair",
+   "focus": "Precision analog circuits, sigma-delta ADCs, smart sensors",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=6",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=6"
+  },
+  {
+   "id": 1021,
+   "group": "ei",
+   "name": "Lucien Breems",
+   "role": "Part-time professor",
+   "focus": "Wideband delta-sigma ADCs (from his publication list)",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1021",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1021"
+  },
+  {
+   "id": 725,
+   "group": "ei",
+   "name": "Sijun Du",
+   "role": "Associate professor",
+   "focus": "Power management ICs, energy harvesting, wireless power",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=725",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=725"
+  },
+  {
+   "id": 128,
+   "group": "ei",
+   "name": "Michiel Pertijs",
+   "role": "Associate professor",
+   "focus": "Sensor interfaces, ultrasonic imaging, low-power design",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=128",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=128"
+  },
+  {
+   "id": 501,
+   "group": "ei",
+   "name": "Muhammed Bolatkale",
+   "role": "Part-time associate professor",
+   "focus": "High-speed ADCs, delta-sigma modulators",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=501",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=501"
+  },
+  {
+   "id": 887,
+   "group": "ei",
+   "name": "Filipe Arroyo Cardoso",
+   "role": "Assistant professor",
+   "focus": "Sensors and actuators, micro/nano-fabrication, lab-on-a-chip biosensors",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=887",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=887"
+  },
+  {
+   "id": 857,
+   "group": "ei",
+   "name": "Karen Dowling",
+   "role": "Assistant professor",
+   "focus": "Wide-bandgap sensors, MEMS, power devices",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=857",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=857"
+  },
+  {
+   "id": 822,
+   "group": "ei",
+   "name": "Charlotte Frenkel",
+   "role": "Assistant professor",
+   "focus": "Digital IC design, neuromorphic engineering",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=822",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=822"
+  },
+  {
+   "id": 815,
+   "group": "ei",
+   "name": "Tomás Manzaneque",
+   "role": "Guest assistant professor",
+   "focus": "Microsystems, piezoelectric and ultrasound devices",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=815",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=815"
+  },
+  {
+   "id": 277,
+   "group": "elca",
+   "name": "Masoud Babaie",
+   "role": "Associate professor, chair",
+   "focus": "RF circuits",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=277",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=277"
+  },
+  {
+   "id": 26,
+   "group": "elca",
+   "name": "Leo de Vreede",
+   "role": "Professor",
+   "focus": "RF and microwave power amplifiers, digital transmitters, device modeling",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=26",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=26"
+  },
+  {
+   "id": 484,
+   "group": "elca",
+   "name": "Cicero Vaucher",
+   "role": "Part-time professor",
+   "focus": "Integrated mm-wave front ends, automotive radar",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=484",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=484"
+  },
+  {
+   "id": 480,
+   "group": "elca",
+   "name": "Morteza Alavi",
+   "role": "Associate professor",
+   "focus": "RF integrated circuits",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=480",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=480"
+  },
+  {
+   "id": 264,
+   "group": "elca",
+   "name": "Marco Spirito",
+   "role": "Associate professor",
+   "focus": "(Sub)mm-wave components and systems, characterization, RF calibration",
+   "ic": true,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=264",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=264"
+  },
+  {
+   "id": 840,
+   "group": "elca",
+   "name": "Chang Gao",
+   "role": "Assistant professor",
+   "focus": "Digital circuit design, AI hardware, edge computing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=840",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=840",
+   "personal": "https://gaochangw.github.io"
+  },
+  {
+   "id": 765,
+   "group": "elca",
+   "name": "Anton Montagne",
+   "role": "Principal educator",
+   "focus": "",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=765",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=765"
+  },
+  {
+   "id": 11,
+   "group": "ms3",
+   "name": "Olexander Yarovoy",
+   "role": "Professor, chair",
+   "focus": "Microwave systems, radar",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=11",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=11"
+  },
+  {
+   "id": 661,
+   "group": "ms3",
+   "name": "Francesco Fioranelli",
+   "role": "Associate professor",
+   "focus": "Bistatic/multistatic radar, micro-Doppler classification",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=661",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=661"
+  },
+  {
+   "id": 347,
+   "group": "ms3",
+   "name": "Hans Driessen",
+   "role": "Part-time associate professor",
+   "focus": "Radar signal processing, radar management",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=347",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=347"
+  },
+  {
+   "id": 506,
+   "group": "ms3",
+   "name": "Yanki Aslan",
+   "role": "Assistant professor",
+   "focus": "Antennas, electromagnetics, beamforming",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=506",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=506"
+  },
+  {
+   "id": 939,
+   "group": "ms3",
+   "name": "Nadia Haider",
+   "role": "Assistant professor",
+   "focus": "Superconducting qubits, cryogenic microwave circuits",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=939",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=939"
+  },
+  {
+   "id": 22,
+   "group": "ms3",
+   "name": "Oleg Krasnov",
+   "role": "Assistant professor",
+   "focus": "Radar polarimetry, remote sensing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=22",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=22"
+  },
+  {
+   "id": 1177,
+   "group": "ms3",
+   "name": "Jacopo Pegoraro",
+   "role": "Assistant professor",
+   "focus": "Radar sensing, integrated sensing and communications",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1177",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1177"
+  },
+  {
+   "id": 711,
+   "group": "ms3",
+   "name": "Jacco de Wit",
+   "role": "Part-time assistant professor",
+   "focus": "Radar target classification, through-wall radar",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=711",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=711"
+  },
+  {
+   "id": 789,
+   "group": "ms3",
+   "name": "Antoine Roederer",
+   "role": "Guest associate professor",
+   "focus": "",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=789",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=789"
+  },
+  {
+   "id": 8,
+   "group": "sps",
+   "name": "Alle-Jan van der Veen",
+   "role": "Professor, chair",
+   "focus": "Array signal processing, communications",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=8",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=8"
+  },
+  {
+   "id": 3,
+   "group": "sps",
+   "name": "Geert Leus",
+   "role": "Professor",
+   "focus": "Signal processing for communications and sensing, graph signal processing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=3",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=3"
+  },
+  {
+   "id": 715,
+   "group": "sps",
+   "name": "Natasja de Groot",
+   "role": "Part-time professor",
+   "focus": "Cardiac electrophysiology",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=715",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=715"
+  },
+  {
+   "id": 744,
+   "group": "sps",
+   "name": "Justin Dauwels",
+   "role": "Associate professor",
+   "focus": "Machine learning, autonomous vehicles, biomedical signals",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=744",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=744"
+  },
+  {
+   "id": 47,
+   "group": "sps",
+   "name": "Richard Hendriks",
+   "role": "Associate professor",
+   "focus": "Audio and hearing-aid signal processing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=47",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=47"
+  },
+  {
+   "id": 7,
+   "group": "sps",
+   "name": "Gerard Janssen",
+   "role": "Associate professor",
+   "focus": "Physical-layer communication, UWB, localization",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=7",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=7"
+  },
+  {
+   "id": 59,
+   "group": "sps",
+   "name": "Raj Thilak Rajan",
+   "role": "Associate professor",
+   "focus": "Statistical machine learning, positioning and navigation, space systems",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=59",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=59"
+  },
+  {
+   "id": 69,
+   "group": "sps",
+   "name": "Nick van der Meijs",
+   "role": "Associate professor",
+   "focus": "VLSI design verification",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=69",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=69"
+  },
+  {
+   "id": 794,
+   "group": "sps",
+   "name": "Geethu Joseph",
+   "role": "Assistant professor",
+   "focus": "Compressive sensing, statistical signal processing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=794",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=794"
+  },
+  {
+   "id": 1149,
+   "group": "sps",
+   "name": "Hadi Jamali-Rad",
+   "role": "Part-time assistant professor",
+   "focus": "Generative AI, deep learning, computer vision",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=1149",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=1149"
+  },
+  {
+   "id": 48,
+   "group": "sps",
+   "name": "Richard Heusdens",
+   "role": "Guest associate professor",
+   "focus": "Audio and speech enhancement, distributed signal processing",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=48",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=48"
+  },
+  {
+   "id": 597,
+   "group": "sps",
+   "name": "Borbála Hunyadi",
+   "role": "Guest associate professor",
+   "focus": "Biomedical signal processing, tensor decompositions",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=597",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=597"
+  },
+  {
+   "id": 955,
+   "group": "sps",
+   "name": "Pieter Kruizinga",
+   "role": "Guest associate professor",
+   "focus": "Brain ultrasound imaging",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=955",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=955"
+  },
+  {
+   "id": 12,
+   "group": "thz",
+   "name": "Andrea Neto",
+   "role": "Professor, chair",
+   "focus": "THz imaging systems, antennas",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=12",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=12"
+  },
+  {
+   "id": 342,
+   "group": "thz",
+   "name": "Jochem Baselmans",
+   "role": "Professor",
+   "focus": "Senior instrument scientist",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=342",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=342"
+  },
+  {
+   "id": 25,
+   "group": "thz",
+   "name": "Nuria Llombart",
+   "role": "Professor",
+   "focus": "THz planar antennas, lens and reflector antennas",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=25",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=25"
+  },
+  {
+   "id": 600,
+   "group": "thz",
+   "name": "Andrew Webb",
+   "role": "Part-time professor",
+   "focus": "High-field MRI, electromagnetism",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=600",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=600"
+  },
+  {
+   "id": 292,
+   "group": "thz",
+   "name": "Angelo Freni",
+   "role": "Visiting professor",
+   "focus": "Radio wave propagation, electromagnetic scattering",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=292",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=292"
+  },
+  {
+   "id": 81,
+   "group": "thz",
+   "name": "Daniele Cavallo",
+   "role": "Associate professor",
+   "focus": "Phased arrays, integrated antennas",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=81",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=81"
+  },
+  {
+   "id": 325,
+   "group": "thz",
+   "name": "Akira Endo",
+   "role": "Associate professor",
+   "focus": "Submillimetre astronomy with superconductors",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=325",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=325"
+  },
+  {
+   "id": 63,
+   "group": "thz",
+   "name": "Rob Remis",
+   "role": "Associate professor",
+   "focus": "Electromagnetic and acoustic wavefield modeling and imaging",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=63",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=63"
+  },
+  {
+   "id": 697,
+   "group": "thz",
+   "name": "Maria Alonso-delPino",
+   "role": "Assistant professor",
+   "focus": "mm- and sub-mm receivers, quasi-optical systems",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=697",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=697"
+  },
+  {
+   "id": 404,
+   "group": "thz",
+   "name": "Shahab Oddin Dabironezare",
+   "role": "Assistant professor",
+   "focus": "Submillimetre-wave antennas and detectors",
+   "ic": false,
+   "profile": "https://microelectronics.tudelft.nl/People/bio.php?id=404",
+   "publications": "https://microelectronics.tudelft.nl/Publications/find_author.php?mi=404"
+  }
+ ]
+}
