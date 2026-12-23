@@ -1,0 +1,213 @@
+{
+ "asOf": "2026-12-23",
+ "lessons": [
+  {
+   "id": "2026-12-11",
+   "number": 7,
+   "date": "11 Dec",
+   "title": "Telescopic cascode op-amp",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-10",
+   "number": 6,
+   "date": "10 Dec",
+   "title": "Differential pair",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-09",
+   "number": 5,
+   "date": "9 Dec",
+   "title": "Wide-swing cascode mirror",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-08",
+   "number": 4,
+   "date": "8 Dec",
+   "title": "Cascode current mirror",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-07",
+   "number": 3,
+   "date": "7 Dec",
+   "title": "Simple current mirror",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-06",
+   "number": 2,
+   "date": "6 Dec",
+   "title": "Diode-connected and active loads",
+   "highlights": [],
+   "reference": null,
+   "blocks": [],
+   "check": null
+  },
+  {
+   "id": "2026-12-05",
+   "number": 1,
+   "date": "5 Dec",
+   "title": "Common-source stage with a resistor load",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "gain is capped by headroom, because Av = -2·V(RD)/Vov"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a bigger RD eats output swing, takes area and slows the stage"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "replace RD with a transistor current source"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "diode-connected and active loads"
+    }
+   ],
+   "reference": {
+    "title": "Common-source with resistor load",
+    "url": "https://www.allaboutcircuits.com/technical-articles/introduction-to-the-mosfet-common-source-amplifier/"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** An NMOS with its source at ground and a resistor RD to VDD is the simplest gain stage."
+    },
+    {
+     "kind": "eq",
+     "text": "Av = -gm (RD || ro) ≈ -gm RD"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** With gm = 2·ID/Vov, the gain becomes the DC drop across RD divided by the overdrive:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av ≈ -2 ID RD / Vov = -2 V(RD) / Vov"
+    },
+    {
+     "kind": "p",
+     "text": "With VDD = 1.2 V and Vov = 0.2 V, even a full 1.0 V drop gives ==yellow|(|Av| = 10)== and leaves no swing. A realistic 0.5 V drop gives ==yellow|(|Av| = 5)==. ==pink|Gain is bought with headroom, not with a better device.=="
+    },
+    {
+     "kind": "p",
+     "text": "**The fix.** ==green|A load that is large for small signals but drops little DC voltage== is exactly what a saturated transistor gives you."
+    },
+    {
+     "kind": "eq",
+     "text": "Av = -gm1 (ro1 || ro2)"
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The gain is now an intrinsic ratio, about gm·ro/2. The output node becomes high impedance and ==yellow|needs feedback to stay put==."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|A resistor load trades gain directly against swing, area and speed==, so analog CMOS replaced it with transistor loads."
+    }
+   ],
+   "check": {
+    "q": "For VDD = 1.2 V, Vov = 0.2 V and a 0.6 V drop across RD (ignoring ro), what is |Av|?",
+    "a": "2 × 0.6 / 0.2 = 6"
+   }
+  }
+ ],
+ "trail": [
+  "Common-source with resistor load",
+  "Diode-connected and active loads",
+  "Simple current mirror",
+  "Cascode current mirror",
+  "Wide-swing cascode mirror",
+  "Differential pair",
+  "Telescopic cascode op-amp",
+  "Folded cascode op-amp",
+  "Gain-boosted (regulated) cascode",
+  "Two-stage Miller op-amp",
+  "Miller compensation with a nulling resistor",
+  "Cascode and indirect compensation",
+  "Class-AB output stages",
+  "Fully differential op-amps and CMFB",
+  "Switched-capacitor vs continuous-time CMFB",
+  "Bandgap references",
+  "Bias circuits: constant-gm, beta-multiplier",
+  "LDO topologies",
+  "Comparators and latches",
+  "Ring and LC oscillators",
+  "Noise trade-offs: thermal and flicker",
+  "Chopper stabilization and auto-zeroing",
+  "Inverter-based OTAs in deep-submicron",
+  "Ring amplifiers",
+  "Dynamic and floating inverter amplifiers"
+ ],
+ "cards": [
+  {
+   "source": "Lesson 1",
+   "q": "For VDD = 1.2 V, Vov = 0.2 V and a 0.6 V drop across RD (ignoring ro), what is |Av|?",
+   "a": "2 × 0.6 / 0.2 = 6"
+  },
+  {
+   "source": "Lesson 4",
+   "q": "Why does cascoding raise the output resistance of a current mirror, and what does it cost?",
+   "a": "The stacked device multiplies rout by about gm·ro (rout ≈ gm2·ro2·ro1), but it uses roughly one extra threshold voltage of headroom."
+  },
+  {
+   "source": "Lesson 5",
+   "q": "What does the wide-swing cascode mirror recover compared with the simple cascode mirror?",
+   "a": "Output swing. The minimum output voltage falls from about Vth + 2·Vov to about 2·Vov, because the cascode gate is biased lower."
+  }
+ ],
+ "formulas": [
+  {
+   "source": "Lesson 1 · Resistor load",
+   "t": "Av = -gm (RD || ro) ≈ -gm RD"
+  },
+  {
+   "source": "Lesson 1 · Resistor load",
+   "t": "Av ≈ -2 ID RD / Vov = -2 V(RD) / Vov"
+  },
+  {
+   "source": "Lesson 1 · Headroom",
+   "t": "V(RD) ≤ VDD - Vov"
+  },
+  {
+   "source": "Lesson 1 · Current-source load",
+   "t": "Av = -gm1 (ro1 || ro2)"
+  },
+  {
+   "source": "Lesson 1 · Diode-connected load",
+   "t": "Av ≈ -gm1 / gm2"
+  },
+  {
+   "source": "Lesson 4 · Cascode",
+   "t": "rout ≈ gm2 ro2 ro1"
+  },
+  {
+   "source": "Lesson 5 · Wide-swing cascode",
+   "t": "Vout,min ≈ 2 Vov  (vs Vth + 2 Vov)"
+  }
+ ]
+}

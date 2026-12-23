@@ -1,0 +1,52 @@
+name: Build iOS app
+
+on:
+  push:
+    branches: [main, add-faculty-data]
+    paths-ignore: ['data/follow.json']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$latest/Contents/Developer"
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build for the iOS Simulator (iPhone and iPad)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project AnalogDaily.xcodeproj \
+            -scheme AnalogDaily \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | tail -n 60
+
+      - name: Zip the app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -qr "$GITHUB_WORKSPACE/AnalogDaily-simulator.zip" AnalogDaily.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnalogDaily-simulator
+          path: AnalogDaily-simulator.zip
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
