@@ -1,6 +1,1233 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "lessons": [
+  {
+   "id": "2026-12-24",
+   "number": 20,
+   "date": "24 Dec",
+   "title": "Ring and LC oscillators (basics)",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a latch has positive feedback but settles to one state, so it cannot make a periodic clock on its own"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a ring of an odd number of inverters oscillates at about 1/(2·N·td), with no inductor"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a ring has poor phase noise and its frequency drifts with supply, temperature and process"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "an LC tank gives a much higher Q and cleaner spectrum, and noise trade-offs become the main topic"
+    }
+   ],
+   "reference": {
+    "title": "three-inverter ring oscillator schematic (Fig. 1, IIT Guwahati VLSI virtual lab)",
+    "url": "https://iitg.ac.in/cseweb/vlab/vlsi/RingOscillator_theory.html"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The comparator latch from yesterday regenerates exponentially: a tiny difference grows as exp(t/tau) with tau = C/gm until one side hits the rail. That is positive feedback with loop gain above 1, but ==pink|it ends in a stable state==. A clock needs the opposite: a loop that never settles and keeps flipping at a defined rate."
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Oscillation needs the Barkhausen conditions at one frequency: loop gain of at least 1 and total loop phase of 360 degrees."
+    },
+    {
+     "kind": "eq",
+     "text": "|A(jω0) β| ≥ 1, ∠ A(jω0)β = 360°"
+    },
+    {
+     "kind": "p",
+     "text": "A single inverter gives 180 degrees and a latch gives 0 degrees at DC, so ==pink|neither meets both conditions with a finite, controllable period==."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit exists.** Chain N inverters (N odd) in a loop. The inversion supplies 180 degrees and ==green|the N stage delays supply the other 180 degrees==, so each stage adds 180/N degrees. A transition circulates around the ring and the output flips every N·td, giving a full period of twice that."
+    },
+    {
+     "kind": "eq",
+     "text": "fosc = (1)/(2 N td)"
+    },
+    {
+     "kind": "p",
+     "text": "With td = 50 ps and N = 5, f = 1/(2·5·50 ps) = 2 GHz. Each stage needs a small-signal gain above 1, which a CMOS inverter at its trip point (gm·ro of about 5 to 20) provides easily. Tuning is simple: starve the stages of current or vary the supply to change td."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The ring has no resonator. Its effective Q is roughly one or less, so noise on each edge accumulates and ==yellow|phase noise is poor==, and td moves with supply, temperature and process, often by tens of percent. Supply noise converts directly into jitter."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Replace the delay chain with a ==purple|resonant LC tank==, which stores energy and filters noise around its resonance."
+    },
+    {
+     "kind": "eq",
+     "text": "f0 = 1/2π√(LC), Rp = Q ω0 L, gm ≥ 1/Rp"
+    },
+    {
+     "kind": "p",
+     "text": "With L = 1 nH and C = 1 pF, f0 = 5.03 GHz. For Q = 10, Rp = 10·3.16e10·1e-9 = 316 ohm, so the cross-coupled pair needs gm of at least 3.2 mS (in practice 2 to 3 times that for start-up margin). Phase noise falls roughly as 1/Q^2, which is why LC oscillators serve RF and high-speed links. Their price is inductor area, a narrow tuning range set by the varactor and low-Q parasitics, and more design effort."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A ring oscillator is small, wide-range and easy to integrate but noisy, while an LC oscillator trades silicon area and tuning range for ==green|a far cleaner spectrum==."
+    }
+   ],
+   "check": {
+    "q": "A 7-stage ring has td = 30 ps per stage. What is its frequency?",
+    "a": "f = 1/(2·7·30 ps) = 1/(420 ps) = 2.38 GHz."
+   }
+  },
+  {
+   "id": "2026-12-23",
+   "number": 19,
+   "date": "23 Dec",
+   "title": "Comparators and latch",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "an open-loop preamp comparator resolves a 1 mV input in about 290 ns and burns static current the whole time"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a clocked regenerative latch, whose positive feedback grows the difference exponentially with a time constant of tens of picoseconds"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the latch has a few millivolts of offset, kicks charge back onto its inputs and can go metastable"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "a preamp in front of the latch, then the StrongARM form; after that, oscillators"
+    }
+   ],
+   "reference": {
+    "title": "StrongARM dynamic latch comparator schematics",
+    "url": "https://arxiv.org/pdf/2402.14519"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** A comparator turns a small analog difference into a logic 0 or 1. The obvious build is an op-amp without feedback: a high-gain stage whose output slams to a rail. Take a single-pole amplifier with A0 = 1000 (60 dB) and GBW = 500 MHz. Its time constant follows from the gain-bandwidth product:"
+    },
+    {
+     "kind": "eq",
+     "text": "τamp = A0/(2π GBW) = 1000/(2π · 500 MHz) ≈ 318 ns"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** For a 1 mV input the final output would be A0 x 1 mV = 1 V. Reaching 0.6 V takes t = tau ln(1/(1 - 0.6)), about 0.92 tau, so **==pink|the preamp comparator needs roughly 290 ns per decision==**, which caps you near 3 MS/s. Worse, the bias current flows continuously: 100 uA at 1.2 V is 120 uW even when nothing is changing. A SAR ADC making 10 decisions per sample cannot live with that."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit.** Replace the linear amplifier with positive feedback. Two cross-coupled inverters, enabled by a clock, amplify their own difference voltage. With load capacitance C on each node and an effective transconductance gm = gmn + gmp, the differential voltage grows exponentially:"
+    },
+    {
+     "kind": "eq",
+     "text": "Δ V(t) = Δ V0 e^(t/τreg), τreg = C/gm,eff"
+    },
+    {
+     "kind": "p",
+     "text": "With C = 20 fF and gm = 400 uS, tau_reg = 50 ps. Starting from 1 mV, reaching 0.6 V takes"
+    },
+    {
+     "kind": "eq",
+     "text": "t = τreg ln(0.6 V / 1 mV) = 50 ps × 6.4 ≈ 320 ps"
+    },
+    {
+     "kind": "p",
+     "text": "That is **==green|about 900 times faster than the preamp comparator==**. The latch is dynamic: it draws current only while regenerating, so power scales as C V^2 f instead of V I."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** Three things come with the latch."
+    },
+    {
+     "kind": "p",
+     "text": "• Offset: the input pair and latch devices mismatch. With sigma(Vth) around 5 mV for small devices, **==yellow|the input-referred offset is several millivolts==**, far above one LSB of a 10-bit converter at 1.2 V (about 1.2 mV).\n• Kickback: the fast internal nodes couple back through the input devices and disturb the driver, which can corrupt a high-impedance DAC or sampled input.\n• Metastability: if the initial difference is tiny, the latch has not finished when the clock sample arrives. After a decision window of 1 ns, which is 20 tau_reg, the gain is"
+    },
+    {
+     "kind": "eq",
+     "text": "e^20 ≈ 4.9 × 10^8 ⇒ ΔV0,min ≈ 0.6 V / (4.9 × 10^8) ≈ 1.2 nV"
+    },
+    {
+     "kind": "p",
+     "text": "Inputs smaller than about 1.2 nV leave the output undecided. That is rare, but it sets the error rate of a high-speed ADC."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Put a small preamp of gain A in front of the latch, so latch offset is divided by A, and isolate the inputs from the latch nodes to cut kickback:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vos,in = Vos,pre + Vos,latch/A"
+    },
+    {
+     "kind": "p",
+     "text": "With A = 5 and a 5 mV latch offset, the latch contributes 1 mV. The StrongARM latch (the commonly given origin is the StrongARM microprocessor) merges the input pair and the latch into one clocked stage with no static current. Double-tail versions add a separate stage to raise gm early and cut delay at low supply. The price is a larger clock load, a few extra devices and, for the preamp, back-to-back static current again; ==purple|the next step is oscillators==, which also rely on positive feedback, but sustain it."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A comparator trades a slow linear amplifier for **==green|exponential regeneration==**, which is hundreds of times faster and dynamic, but you must manage offset, kickback and metastability with a preamp or calibration."
+    }
+   ],
+   "check": {
+    "q": "With C = 10 fF and gm = 500 uS, how long does the latch take to go from 2 mV to 0.6 V?",
+    "a": "tau_reg = 10 fF / 500 uS = 20 ps, and t = 20 ps x ln(300) = 20 ps x 5.7 = about 114 ps."
+   }
+  },
+  {
+   "id": "2026-12-22",
+   "number": 18,
+   "date": "22 Dec",
+   "title": "LDO topologies",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "an NMOS source-follower pass device needs Vin ≥ Vout + Vgs, so about 0.7 V of headroom is burnt before regulation even starts"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a PMOS common-source pass device inside a feedback loop, with a dropout of only IL × Ron, about 200 mV at 100 mA"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the gate pole and the output pole land close together, so loop stability depends on load current and output-cap ESR"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "comparators and the regenerative latch"
+    }
+   ],
+   "reference": {
+    "title": "low-dropout regulator overview",
+    "url": "https://en.wikipedia.org/wiki/Low-dropout_regulator"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** A linear regulator holds Vout constant by dropping the surplus Vin across a pass transistor, with an error amplifier comparing a divided Vout to a reference. The simplest pass device is an NMOS source follower: the gate is driven by the error amplifier, the source is the output. It is fast and has a low output impedance, since the follower looks like 1/gm into the load."
+    },
+    {
+     "kind": "eq",
+     "text": "Vin,min = Vout + VGS = Vout + Vth + Vov"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** With Vout = 1.2 V, Vth = 0.5 V and Vov = 0.2 V, ==pink|Vin must be at least 1.9 V==, so the dropout is 0.7 V. Body effect raises Vth further. On a 1.8 V rail this regulator cannot even reach 1.2 V, and at 1.5 V in the efficiency limit Vout/Vin is already low. The gate must also swing above Vin, which needs a charge pump."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit.** Swap in a PMOS pass device in common-source form: the source sits on Vin, the drain is the output, and the amplifier can pull the gate all the way to ground. The device operates as a resistor in triode at full load, so ==green|the dropout is set by its on-resistance==, not by a Vgs."
+    },
+    {
+     "kind": "eq",
+     "text": "VDO = IL Ron, Ron ≈ (1)/(µp Cox W/L Vov)"
+    },
+    {
+     "kind": "p",
+     "text": "With μpCox = 50 µA/V², W/L = 12,500 and Vov = 0.8 V, Ron = 2 Ω, so IL = 100 mA gives VDO = 200 mV. The loop closes through the error amplifier, whose gain sets regulation accuracy."
+    },
+    {
+     "kind": "eq",
+     "text": "T(0) = Aea gmp(rop || RL) Vref/Vout"
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The loop now has two poles that move with load. The output pole sits at the load and output capacitor, and the gate pole at the error-amplifier output driving the huge pass-device gate capacitance."
+    },
+    {
+     "kind": "eq",
+     "text": "fout = (1)/(2π (RL || rop) Cout), fg = (1)/(2π Rea Cg)"
+    },
+    {
+     "kind": "p",
+     "text": "With Cout = 1 µF, fout is about 13 kHz at 100 mA (RL = 12 Ω) but only 13 Hz at 100 µA. With Rea = 1 MΩ and Cg = 50 pF, fg = 3.2 kHz. At full load both poles sit within a decade, and with T(0) near 200 the crossover is far past them, so ==yellow|phase margin collapses==. The common remedy is the ESR zero of the output capacitor, fz = 1/(2π ESR Cout), but it needs a minimum ESR, which modern ceramic caps no longer give."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Capacitor-free and small-cap LDOs ==purple|make one pole dominant on purpose==. A buffer such as a flipped voltage follower isolates the gate node so fg moves to high frequency, and the output pole becomes the dominant one with a load-tracking compensation zero. Alternatively, Miller compensation at the gate makes fg dominant. Either way you pay quiescent current, the buffer’s own headroom and extra area, which is the usual LDO trade between accuracy, speed, Iq and stability."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A PMOS pass device cuts dropout from Vgs-limited (about 0.7 V) to current-limited (about 0.2 V), but it puts two load-dependent poles into the loop, so ==green|every LDO is really a compensation problem==."
+    }
+   ],
+   "check": {
+    "q": "A PMOS LDO has Ron = 2 Ω and Vout = 1.2 V at 50 mA. What is the minimum Vin?",
+    "a": "the dropout is 50 mA × 2 Ω = 100 mV, so Vin(min) = 1.3 V, against 1.9 V for the NMOS follower."
+   }
+  },
+  {
+   "id": "2026-12-21",
+   "number": 17,
+   "date": "21 Dec",
+   "title": "Bias circuits (constant-gm, beta-multiplier)",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a resistor-and-diode bias makes the current track VDD (about ±15% for a ±10% supply) and makes gm fall by about a third from −40 °C to 125 °C"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a beta-multiplier self-bias sets the current by a resistor and a width ratio K, not by VDD, so gm1 = 2(1 − 1/√K)/R"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the loop has a zero-current state, so it needs a startup circuit, and it moves the temperature problem onto the resistor R"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "the references and biases now feed a regulated supply, the LDO"
+    }
+   ],
+   "reference": {
+    "title": "beta multiplier self-biasing schematic (UTK EE 532 lecture notes, pp. 69-71)",
+    "url": "https://web.eecs.utk.edu/~bblalock/ece532/lecture_08.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The bandgap from yesterday gives a stable voltage, but every amplifier still needs a bias current, and its gm sets GBW = gm/Cc and the phase margin. The cheapest bias is a diode-connected device fed from the supply through a resistor:"
+    },
+    {
+     "kind": "eq",
+     "text": "Iref = (VDD - VGS)/(R), gm = √(2µ CoxW/L Iref)"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** With VDD = 1.8 V and VGS = 0.6 V, the resistor carries 1.2 V. A ±10% supply (±0.18 V) moves Iref by ±15%, so gm moves by about ±7.5%. Temperature is worse: mobility goes as T^−1.5, so at fixed current gm goes as T^−0.75. Between 233 K and 398 K that gives gm(398 K)/gm(233 K) = 0.67, so **==pink|gm drops by roughly a third and GBW follows it==**. A loop compensated for the cold corner can run out of phase margin at the hot one, or the reverse."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the beta multiplier works.** Take two matched-current branches forced equal by a PMOS mirror (M3, M4). M2 is K times wider than M1 and has a resistor R in its source. The two gate-source voltages differ by the drop across R, and the threshold cancels:"
+    },
+    {
+     "kind": "eq",
+     "text": "VGS1 - VGS2 = I R ⇒ √(2I/β1)(1 - 1/√(K)) = I R"
+    },
+    {
+     "kind": "p",
+     "text": "Solving for the current gives an expression with no VDD and no Vth:"
+    },
+    {
+     "kind": "eq",
+     "text": "I = (2)/(β1 R²)(1 - 1/√(K))²"
+    },
+    {
+     "kind": "p",
+     "text": "Substituting back, gm1 = 2I/Vov1 and Vov1 = I R / (1 − 1/√K), so"
+    },
+    {
+     "kind": "eq",
+     "text": "gm1 = 2/R(1 - 1/√(K))"
+    },
+    {
+     "kind": "p",
+     "text": "**Constant-gm** is the point: ==green|gm depends only on R and K, not on mobility, W/L, VDD or Vth==. For K = 4 and R = 10 kΩ, gm1 = 100 µS. With β1 = 1 mA/V² the current is 5 µA, Vov1 = 0.1 V and Vov2 = 0.05 V. Self-biasing is the commonly given rationale for its use on chips: the loop references itself rather than the supply."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** Three things."
+    },
+    {
+     "kind": "p",
+     "text": "• **Startup:** I = 0 satisfies the same equations, so ==yellow|the loop has two stable states==. A startup branch must inject current at power-up, then switch off so it does not disturb the loop.\n• **Resistor:** gm now tracks 1/R. An on-chip poly resistor varies by about ±15% over process and has a tempco, so the spread moves from the transistors to R. Use an off-chip or trimmed resistor when tight gm is needed.\n• **Headroom and accuracy:** VDD,min ≈ VGS1 + |VSG3| ≈ 0.7 V + 0.7 V = 1.4 V for Vth = 0.6 V. Finite ro leaves a residual supply dependence of about λ·ΔVDS = 0.1 V⁻¹ × 0.2 V = 2% (an estimate)."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Cascoding the mirrors raises the output resistance and improves line regulation, and low-voltage variants trade headroom for it. Other designs combine the bias with a bandgap voltage so the current is a defined multiple of VREF/R. These references and biases now need a pass device that holds a clean supply under load, which is **==purple|the LDO==**."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** **==green|A beta multiplier trades the supply for a resistor and a ratio==**: use it when gm or bandwidth must stay constant, add a startup circuit, and spend your accuracy budget on R."
+    }
+   ],
+   "check": {
+    "q": "A beta multiplier uses K = 9 and R = 5 kΩ. What is gm1, and does it change if VDD goes from 1.8 V to 2.0 V?",
+    "a": "gm1 = 2(1 − 1/3)/5 kΩ = 267 µS, and to first order it does not change with VDD."
+   }
+  },
+  {
+   "id": "2026-12-20",
+   "number": 16,
+   "date": "20 Dec",
+   "title": "Bandgap references",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a VBE or VGS reference drifts about -2 mV/K, so over -40 to 125 °C it moves roughly 330 mV on a 0.65 V base, which is about 3000 ppm/K"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "add a PTAT voltage (+86 µV/K × ln N, scaled by K) so the two slopes cancel near 1.25 V"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the op-amp offset is multiplied by K, so 2 mV of offset becomes about 22 mV (1.8%) at the output"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "bias circuits that set currents and gm from this reference (constant-gm, beta-multiplier)"
+    }
+   ],
+   "reference": null,
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** Every circuit so far assumed a bias that stays put: a mirror current, a cascode gate voltage, a CMFB target. If that bias comes from a resistor divider off VDD, a 10% supply move gives a 10% bias move. If it comes from a diode-connected device, the reference is VBE or VGS, which falls with temperature:"
+    },
+    {
+     "kind": "eq",
+     "text": "(∂ VBE)/(∂ T) ≈ -2 mV/K"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** At 300 K, VBE is about 0.65 V. Over a 165 K range (-40 to 125 °C), ==pink|the reference slides by about 330 mV==, which is roughly 50% of its value and about 3000 ppm/K. A VGS-based reference is worse, since it also tracks Vth and mobility across process corners. An ADC, LDO or current source built on it inherits the same drift."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit.** ==green|Add a second voltage with the opposite slope.== Two junctions run at different current densities (ratio N) give a difference that is proportional to absolute temperature (PTAT):"
+    },
+    {
+     "kind": "eq",
+     "text": "Δ VBE = VT ln N, (∂ Δ VBE)/(∂ T) = k/qln N ≈ 86 µV/K· ln N"
+    },
+    {
+     "kind": "p",
+     "text": "Scale it by K = R2/R1 and add it to a VBE, and choose K so the slopes cancel:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vref = VBE + K VT ln N, K ln N ≈ (2 mV/K)/(86 µV/K) ≈ 23"
+    },
+    {
+     "kind": "p",
+     "text": "With N = 8, ln N = 2.08, so ΔVBE is about 54 mV and K is about 11. Then Vref = 0.65 V + 11.2 × 54 mV, which is about 1.25 V. That is close to the silicon bandgap voltage, which is why the circuit has its name. In a CMOS Kuijk-style cell, an op-amp forces equal collector (or branch) voltages, so I = ΔVBE/R1 and Vref = VBE + I·R2. Vref also barely depends on VDD, since the op-amp loop sets it."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The op-amp offset adds directly to ΔVBE, ==yellow|so it is amplified by K==:"
+    },
+    {
+     "kind": "eq",
+     "text": "Δ Vref = K Vos = 11.2 × 2 mV ≈ 22 mV (1.8%)"
+    },
+    {
+     "kind": "p",
+     "text": "Other disadvantages: VBE is not exactly linear in T, so the leftover curvature gives about 20-50 ppm/°C uncorrected, and trimming is needed for accuracy better than about 1%. The output of about 1.25 V needs VDD of at least about 1.4 V, which is a problem on 1.2 V or 1.0 V cores. BJT mismatch and the area of the large resistors also add error and cost."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Curvature-corrected cells add a higher-order term. Sub-1 V designs (Banba-style) sum PTAT and CTAT currents into one resistor, so Vref = R3·I can be set to, say, 0.6 V. Chopping the op-amp cuts the offset term. Both need ==purple|a bias network that sets the currents and gm of the amplifier itself==."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A bandgap reference ==green|cancels the -2 mV/K of VBE== with K times a +86 µV/K·ln N PTAT term, which gives about 1.25 V with low drift. You pay in op-amp offset multiplied by K, supply headroom, and residual curvature."
+    }
+   ],
+   "check": {
+    "q": "With N = 8 and VBE = 0.65 V at -2.0 mV/K, what K cancels the first-order slope, and what is Vref at 300 K?",
+    "a": "K = 2.0 mV/K / (0.0862 mV/K × 2.08) ≈ 11.2, so Vref ≈ 0.65 + 11.2 × 54 mV ≈ 1.25 V."
+   }
+  },
+  {
+   "id": "2026-12-19",
+   "number": 15,
+   "date": "19 Dec",
+   "title": "SC CMFB vs continuous-time CMFB",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a resistive CM sense loads every output, so a 1 MΩ cascode output loaded by 100 kΩ drops from about 66 dB to 45 dB of gain"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a switched-capacitor CMFB senses the common mode on capacitors, which draw no DC current and allow full output swing"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a clock, charge injection, kT/C noise and ripple at the clock frequency, and it needs a sampled-data environment"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "the CMFB question is settled, so the next lesson moves to bandgap references"
+    }
+   ],
+   "reference": {
+    "title": "switched-capacitor CMFB schematic (US5847601, Figs. 1-2)",
+    "url": "https://patents.google.com/patent/US5847601"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** Yesterday’s fully differential op-amp has high-impedance outputs and no inherent way to fix their common-mode level, so a CMFB loop must sense Vo,cm = (Vo+ + Vo-)/2, compare it with a reference, and steer a current source. The textbook sensor is two equal resistors from Vo+ and Vo- to a midpoint."
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** For a differential signal that midpoint is a virtual ground, so ==pink|each output sees the sense resistor R to ac ground as a load==. Take gm = 2 mS and a cascode output resistance Ro = 1 MΩ:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av = gm Ro = 2 mS × 1 MΩ = 2000 (66 dB)"
+    },
+    {
+     "kind": "eq",
+     "text": "Av = gm (Ro || R) = 2 mS × (1 MΩ || 100 kΩ) ≈ 182 (45 dB)"
+    },
+    {
+     "kind": "p",
+     "text": "That is about 21 dB of gain gone, and the reason you used a cascode in the first place. Making R larger costs area and parasitic capacitance. Sensing with a source-follower pair or a differential pair removes the resistive load, but their input range is limited to roughly Vov, and a large differential swing then makes the sensed common mode signal-dependent."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit was introduced.** In a switched-capacitor system the amplifier is only judged at the end of each phase, so ==green|the CM sense can be done with charge instead of current==. Two coupling capacitors Cc connect Vo+ and Vo- to the control node Vctl. Two sampling capacitors Cs are charged during one phase to the difference between the nominal control bias Vb and the desired common mode Vref, then switched in parallel with Cc in the other phase. In steady state:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vctl = Vo,cm + (Vb - Vref)"
+    },
+    {
+     "kind": "p",
+     "text": "If Vo,cm = Vref, Vctl sits at its nominal bias Vb. If Vo,cm moves, Vctl follows it one-for-one, which is the right sign to pull the output back. Each clock cycle the stored error is refreshed by charge sharing:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vcc[n+1] = (Cc Vcc[n] + Cs (Vb - Vref))/(Cc + Cs)"
+    },
+    {
+     "kind": "p",
+     "text": "With Cs about equal to Cc the error halves every cycle, so the CM loop settles in a few cycles. The capacitors draw no DC current, so the outputs swing to nearly the rails and the differential gain is untouched."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** You need a clock and a non-overlapping phase generator, and ==yellow|the loop only exists in a sampled-data circuit==; a continuous-time filter or amplifier cannot use it directly. Switch charge injection and clock feedthrough leave an offset in Vo,cm, and the sampling capacitors add kT/C noise:"
+    },
+    {
+     "kind": "eq",
+     "text": "vn,rms = √(kT/C) = √((4.14×10^(-21))/(200×10^(-15))) ≈ 144 µV"
+    },
+    {
+     "kind": "p",
+     "text": "Cc also adds capacitive load to the outputs, and the CM loop leaves ripple at fs on Vctl. Continuous-time CMFB has no clock, no ripple and no sampling noise, which is why it wins in continuous-time designs."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Practical designs mix the two: a continuous-time CMFB with a differential-pair or source-follower sense when no clock exists, and SC CMFB where the circuit is already switched. In both cases the CM loop needs its own compensation, since its loop gain is roughly gm,cmfb over the output capacitance and it must stay stable with margin to spare. Having fixed the signal chain’s biasing of the output, ==purple|the next topic is the reference that sets all these bias voltages: the bandgap==."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** Resistive CM sense is simple but loads the outputs; ==green|SC CMFB removes the DC load at the price of a clock, noise and ripple==. Choose by whether the circuit is already clocked."
+    }
+   ],
+   "check": {
+    "q": "Redo the resistive example with R = 200 kΩ per side, gm = 2 mS and Ro = 1 MΩ. What are the gain and the loss versus the unloaded 66 dB?",
+    "a": "Ro || R = 167 kΩ, so Av = 2 mS × 167 kΩ ≈ 333 (50.5 dB), a loss of about 15.5 dB."
+   }
+  },
+  {
+   "id": "2026-12-18",
+   "number": 14,
+   "date": "18 Dec",
+   "title": "Fully differential op-amps and CMFB",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "only about 1.4 Vpp of swing on a 1.8 V supply, and supply and substrate noise lands straight on the output"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a fully differential amplifier doubles the swing to 2.8 Vpp differential (+6 dB signal) and cancels even harmonics and common-mode noise"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the output common-mode level has no DC feedback, so a 1 µA mismatch against a 10 MΩ output resistance wants to move it by 10 V; a CMFB loop is mandatory"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "how to build that loop, switched-capacitor or continuous-time"
+    }
+   ],
+   "reference": {
+    "title": "Fully differential amplifiers and CMFB lecture slides",
+    "url": "https://people.engr.tamu.edu/spalermo/ecen474/lecture17_ee474_fully_diff_amps_cmfb.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The class-AB output stage of the last lesson gives a single-ended output that can drive a load with low idle current. Its swing is limited to the supply minus one Vov at each rail, and ==pink|everything on the supply or substrate couples to that one output node==."
+    },
+    {
+     "kind": "eq",
+     "text": "Vo,pp = VDD - 2Vov"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** With VDD = 1.8 V and Vov = 0.2 V the swing is 1.4 Vpp. The transfer curve also bends symmetrically around the bias point, so the output carries second-order harmonics, and digital supply ripple appears 1:1 at the output unless the PSRR is high. At low supply ==pink|the 1.4 Vpp limits the SNR directly==, because the noise floor does not shrink with the supply."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit was introduced.** Use two matched signal paths and take the output between them. The signal is the difference Vod, and anything common to both outputs is rejected."
+    },
+    {
+     "kind": "eq",
+     "text": "Vod = Vop - Von, Vcm = (Vop + Von)/(2)"
+    },
+    {
+     "kind": "p",
+     "text": "Each side still swings 1.4 V, so ==green|the differential peak-to-peak swing doubles==."
+    },
+    {
+     "kind": "eq",
+     "text": "Vod,pp = 2 (VDD - 2Vov) = 2.8 V"
+    },
+    {
+     "kind": "p",
+     "text": "That is +6 dB of signal at the same noise per side (about +3 dB net SNR when both paths add uncorrelated noise). Even-order distortion is a common-mode term, so a symmetric pair cancels it, and supply or substrate noise that hits both sides equally cancels in Vod."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The differential gain is high, but nothing sets Vcm. Both outputs see a PMOS current source from above and an NMOS sink from below. If the two do not match by ΔI = 1 µA, the surplus current flows into the output resistance, which in a gain-boosted stage is around 10 MΩ."
+    },
+    {
+     "kind": "eq",
+     "text": "Δ Vcm = Δ I · rout = 1 µA × 10 MΩ = 10 V"
+    },
+    {
+     "kind": "p",
+     "text": "==yellow|The outputs slam into a rail== and a transistor leaves saturation. Mismatch, temperature and process shifts make this certain, so a second loop is required."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** ==purple|Common-mode feedback (CMFB)==: sense Vcm, compare it with a reference Vref, amplify the error, and steer a current source (usually the tail or the PMOS loads) so the error shrinks. With CM loop gain T_cm the error is divided down."
+    },
+    {
+     "kind": "eq",
+     "text": "Δ Vcm = (Δ I rout)/(1 + Tcm), Tcm = Aea gmc rout"
+    },
+    {
+     "kind": "p",
+     "text": "The sensor is the delicate part. Two resistors R from Vop and Von to a midpoint give Vcm directly, but each output then sees R to a virtual ground for differential signals. With R = 100 kΩ and rout = 2 MΩ the load is 2 MΩ || 100 kΩ, about 95 kΩ, so the differential gain falls by roughly 21 times. Source followers in front of the resistors (slides 24 and 25) restore the gain at the price of a Vgs of lost headroom. The CM loop also has its own poles and must be stable, usually with a bandwidth comparable to the differential loop."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A fully differential op-amp trades one extra feedback loop for ==green|double the swing and cancelled even-order errors==. Never leave Vcm floating, and size the sensor so it does not load the outputs."
+    }
+   ],
+   "check": {
+    "q": "A differential stage has a 0.5 µA current mismatch and rout = 10 MΩ. With a CM loop gain of 100, what is the residual Vcm error?",
+    "a": "open loop it is 5 V; the loop divides by 1 + 100 = 101, leaving about 50 mV."
+   }
+  },
+  {
+   "id": "2026-12-17",
+   "number": 13,
+   "date": "17 Dec",
+   "title": "Class-AB output stages",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "the peak output current can never exceed the standing bias current in one direction"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "drive both output gates in phase, with a floating level shift that sets a small quiescent current"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "the Monticelli mesh needs about two VGS plus one Vdsat of supply"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "feedback class-AB control for lower supplies"
+    }
+   ],
+   "reference": {
+    "title": "Monticelli class-AB op-amp schematic (de Langen and Huijsing, JSSC 1998, Fig. 2)",
+    "url": "https://class.ece.iastate.edu/djchen/ee501/2008/HuijsingLowVolClassAB.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The second stage of your Miller op-amp is a common-source device loaded by a current source IQ. It can push hard in one direction, but in the other it has only IQ:"
+    },
+    {
+     "kind": "eq",
+     "text": "SRout ≤ IQ/CL, ηmax,A = 25%, ηmax,B = π/4 ≈ 78.5%"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Take VDD = 1.8 V and a 1 kΩ load to mid-supply with a 0.6 V peak sine. The load needs ±600 µA, so ==pink|class A must burn at least 600 µA== (1.08 mW) even with no signal. A push-pull source follower saves current but loses a full VGS of swing at each rail."
+    },
+    {
+     "kind": "p",
+     "text": "**The fix: a common-source push-pull with a class-AB mesh.** Use a PMOS and an NMOS output device, drains tied together, so the output reaches within one Vdsat of each rail. ==green|Feed the signal to both gates.== Between the gates put an NMOS and a PMOS in parallel with fixed gate voltages (Monticelli, 1986). Each forms a translinear loop with two diode-connected references:"
+    },
+    {
+     "kind": "eq",
+     "text": "VGS,out + VGS,mesh = VGS,ref1 + VGS,ref2"
+    },
+    {
+     "kind": "p",
+     "text": "With matched current densities, IQ is simply a mirrored copy of the reference current. Both devices now amplify, so at the same current the second stage has roughly twice the gm:"
+    },
+    {
+     "kind": "eq",
+     "text": "gm2 = gmn + gmp, ωp2 ≈ (gmn + gmp)/(CL)"
+    },
+    {
+     "kind": "p",
+     "text": "With IQ = 50 µA and Vov = 0.15 V, square law gives 600 µA peak at Vov ≈ 0.52 V. Quiescent power drops from 1.08 mW to 90 µW in the output branch."
+    },
+    {
+     "kind": "p",
+     "text": "The idle device is not switched off. When one mesh transistor turns off, the other carries all of the mesh current and clamps the idle gate. For equal quiescent Vov in mesh and output devices, about IQ/3 remains, which limits crossover distortion and recovery delay."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** ==yellow|The mesh and its bias stack need=="
+    },
+    {
+     "kind": "eq",
+     "text": "VDD,min ≈ 2VGS + Vdsat"
+    },
+    {
+     "kind": "p",
+     "text": "which is about 1.35 V for Vth = 0.45 V and Vov = 0.15 V, before body effect. IQ also moves with mismatch, body effect and channel-length modulation. The current sources feeding the mesh add noise and offset at the high-impedance node. Compensation now needs a Miller capacitor to each output gate."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Feedback class-AB control (developed at TU Delft by Huijsing’s group, among others) senses both output currents, picks roughly the smaller one and regulates it with a common-mode loop on the two gates. It removes the stacked-VGS limit and can work near one VGS plus Vdsat. The trade-off is more devices and a second loop that needs its own stability and speed. In the progression here, the next topic is **==purple|fully differential op-amps and CMFB==**."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|Class AB separates peak current from quiescent current.== You pay in bias complexity, supply headroom and control of IQ over corners."
+    },
+    {
+     "kind": "p",
+     "text": "Answer: the current ratio is 16, so ==green|Vov = 0.2 × √16 = 0.8 V== (ignoring the idle device’s residual). Class A needs at least 640 µA, 16 times more standing current."
+    }
+   ],
+   "check": {
+    "q": "An output pair has IQ = 40 µA at Vov = 0.2 V (square law). What overdrive delivers 640 µA, and what bias would class A need?",
+    "a": ""
+   }
+  },
+  {
+   "id": "2026-12-16",
+   "number": 12,
+   "date": "16 Dec",
+   "title": "Cascode / indirect compensation",
+   "highlights": [
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "feed Cc back through a common-gate (cascode) node, which blocks the feedforward path"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a third-order loop that can peak badly if the cascode is slow"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "class-AB output stages, for large load current without large quiescent current"
+    }
+   ],
+   "reference": {
+    "title": "indirect compensation schematic (V. Saxena, two-stage compensation handout)",
+    "url": "https://www.eecis.udel.edu/~vsaxena/courses/ece5411/Handouts/Two-stage%20compensation.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** Yesterday's Rz moves or cancels the Miller zero. It does not move the second pole. For Cc much larger than C1:"
+    },
+    {
+     "kind": "eq",
+     "text": "|p2| ≈ (gm2)/(C1 + CL), ωu ≈ gm1/Cc"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Phase margin needs p2 well above ωu, so ==pink|a large CL forces a large gm2 or a low GBW==. Take gm1 = 200 µS, gm2 = 2 mS, C1 = 0.2 pF, CL = 5 pF and Cc = 1 pF. GBW is 32 MHz, but p2 is only about 51 MHz, giving roughly 60° of phase margin. Cc also ties the output to the first-stage output node at high frequency, which degrades PSRR from the rail that the second-stage source sits on."
+    },
+    {
+     "kind": "p",
+     "text": "**The fix: indirect feedback.** Do not connect Cc to the high-impedance node. ==green|Connect it to a low-impedance node==, such as the source of a cascode device already in the first stage. The cascode passes the capacitor current up to the high-impedance node but does not let that node drive Cc back toward the output. Ahuja (1983) is the usual early reference, and better PSRR with capacitive loads is the commonly given motivation. With an ideal current buffer:"
+    },
+    {
+     "kind": "eq",
+     "text": "|p2| ≈ (gm2 Cc)/(C1 (Cc + CL)), ωu ≈ gm1/Cc"
+    },
+    {
+     "kind": "p",
+     "text": "The same numbers put p2 near 265 MHz, about 5 times higher. You can spend that on more bandwidth, less gm2 current or a larger load."
+    },
+    {
+     "kind": "p",
+     "text": "A real buffer has input conductance gmc (the cascode's gm) and capacitance CA at its input. This creates a left-half-plane zero:"
+    },
+    {
+     "kind": "eq",
+     "text": "ωz = (gmc)/(Cc + CA)"
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The non-dominant part of the loop is now second order:"
+    },
+    {
+     "kind": "eq",
+     "text": "s² C1 (CL Cc + CL CA + Cc CA) + s gmc C1 (CL + Cc) + gm2 gmc Cc = 0"
+    },
+    {
+     "kind": "p",
+     "text": "Its roots are often ==yellow|complex, so the loop gain peaks==. With CA = 0.1 pF in this simple model:"
+    },
+    {
+     "kind": "p",
+     "text": "• gmc = 200 µS gives only about 16° of phase margin, with unity gain pushed out to about 134 MHz by the peak\n• gmc = 1 mS gives a unity-gain frequency of about 33 MHz with more than 90° of phase margin"
+    },
+    {
+     "kind": "p",
+     "text": "So the 265 MHz ideal figure is not free: check the whole Bode plot, not just the first crossing. A separate common-gate branch also adds current, noise and offset, and its bias current limits how fast Cc can be charged when slewing. A cascode in the signal path costs headroom."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** At low supply, split-length devices (two series transistors with a shared gate) provide the low-impedance node without a stacked cascode (Saxena and Baker). The trade-off is less independent control of the zero and some lost gain compared with a true cascode."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** Indirect compensation raises p2 by blocking Cc's direct path to the first-stage output, but ==green|only if the buffer node is fast compared with the target GBW==."
+    },
+    {
+     "kind": "p",
+     "text": "Answer: Miller, using the full expression gm2·Cc / (C1·CL + Cc·(C1 + CL)), gives about 64 MHz. Indirect gives about 318 MHz, ==green|roughly 5 times higher==."
+    }
+   ],
+   "check": {
+    "q": "For gm2 = 1 mS, C1 = 0.1 pF, CL = 2 pF and Cc = 0.5 pF, compare p2 for Miller with ideal Rz and for ideal indirect compensation.",
+    "a": ""
+   }
+  },
+  {
+   "id": "2026-12-15",
+   "number": 11,
+   "date": "15 Dec",
+   "title": "Miller compensation with a nulling resistor",
+   "highlights": [
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "cascode (indirect) compensation, which blocks the feedforward path"
+    }
+   ],
+   "reference": {
+    "title": "two-stage op-amp with Rz and Cc schematic",
+    "url": "https://pallen.ece.gatech.edu/Academic/ECE_6412/Spring_2003/L130-OpAmpCompII(2UP).pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** Yesterday's two-stage amplifier with Cc across the second stage has these features:"
+    },
+    {
+     "kind": "eq",
+     "text": "ωu ≈ gm1/Cc, |p2| ≈ gm2/CL, z = +gm2/Cc"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Cc is a two-way path. At high frequency it feeds current forward from the first-stage output to the amplifier output, against the inverting current of M2. The two cancel at gm2/Cc. This ==pink|right-half-plane zero lifts the gain like a zero but lags the phase like a pole==. Take gm1 = 100 µS, gm2 = 1 mS, Cc = 1 pF and CL = 5 pF. GBW is 16 MHz, p2 is 32 MHz and z is 159 MHz, so PM is about 90° − 27° − 6° = 57°. In MOS, where gm2 is modest, the zero is often close enough to matter."
+    },
+    {
+     "kind": "p",
+     "text": "**The fix: a resistor in series with Cc.** Feedforward current now has to pass through Rz as well, ==green|which moves the zero==:"
+    },
+    {
+     "kind": "eq",
+     "text": "z = (1)/(Cc ( 1/gm2 - Rz ))"
+    },
+    {
+     "kind": "p",
+     "text": "• Rz = 1/gm2 = 1 kΩ sends the zero to infinity. PM rises to about 63°.\n• Rz > 1/gm2 brings the zero into the left half-plane, where it adds phase. Placing it on p2 gives:"
+    },
+    {
+     "kind": "eq",
+     "text": "Rz = 1/gm2 ( 1 + CL/Cc )"
+    },
+    {
+     "kind": "p",
+     "text": "Here that is 6 kΩ. The next pole is then set by Rz and the capacitance C1 at the gate of M2:"
+    },
+    {
+     "kind": "eq",
+     "text": "|p3| ≈ (1)/(Rz C1)"
+    },
+    {
+     "kind": "p",
+     "text": "With C1 = 0.1 pF, p3 is 265 MHz and PM is about 87°. The same gm2 and Cc now support a much higher GBW."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** ==yellow|Cancellation relies on matching unlike quantities==. A poly resistor does not follow 1/gm2 over process and temperature. A triode MOSFET biased from a replica of M2 tracks much better, but needs extra bias circuitry and headroom. The load matters too. With Rz fixed at 6 kΩ, a small-signal calculation of this example gives:"
+    },
+    {
+     "kind": "p",
+     "text": "• CL = 2 pF: the zero sits below p2, PM exceeds 100°, and the pole-zero pair adds a slow settling tail.\n• CL = 5 pF: PM is 87°.\n• CL = 10 pF: p2 falls below the zero and PM drops to 69°."
+    },
+    {
+     "kind": "p",
+     "text": "Rz also does nothing for poor high-frequency PSRR, and p2 is still set by gm2/CL."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** ==purple|Cascode, or indirect, compensation== returns Cc to a low-impedance cascode node instead of the gate of M2 (Ahuja, 1983). The cascode passes feedback current but blocks feedforward. This also improves PSRR and can push the output pole higher. The price is a more complex loop, with possible complex poles, and sometimes extra bias current."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** Use Rz ≈ 1/gm2 for a robust design with a variable load, and ==green|cancel p2 only when CL is fixed and known==."
+    }
+   ],
+   "check": {
+    "q": "For gm1 = 200 µS, gm2 = 2 mS, Cc = 2 pF, CL = 6 pF and C1 = 0.2 pF, what Rz cancels p2, and what PM results?",
+    "a": "Rz = 500 Ω × (1 + 3) = 2 kΩ; GBW ≈ 16 MHz and p3 ≈ 400 MHz, so PM ≈ 88°."
+   }
+  },
+  {
+   "id": "2026-12-14",
+   "number": 10,
+   "date": "14 Dec",
+   "title": "Two-stage Miller op-amp",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "gain and output swing compete for the same headroom"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "add a common-source second stage, so one stage makes gain and the other makes swing"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "two high-impedance poles, so you pay for compensation with current and speed"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "a nulling resistor to deal with the right-half-plane zero"
+    }
+   ],
+   "reference": {
+    "title": "two-stage Miller op-amp schematic",
+    "url": "https://pallen.ece.gatech.edu/Academic/ECE_6412/Spring_2003/L120-CompOpAmpsI%282UP%29.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** Gain boosting raises DC gain, but ==pink|the output is still a cascode stack==. A folded cascode swings VDD − 4Vov per side and a telescopic VDD − 5Vov."
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** At VDD = 0.9 V and Vov = 0.15 V, that leaves 0.3 V per side for the folded cascode and ==pink|only 0.15 V for the telescopic==. Signal power goes as swing squared, so a small swing forces a large capacitor to reach the same SNR, and therefore more current."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the two-stage.** Let the first stage (a differential pair, possibly cascoded) make most of the gain into a small swing. Follow it with ==green|a common-source stage that has only two devices in its stack==:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av = gm1 R1 · gm2 R2, Vswing,side ≈ VDD - 2Vov"
+    },
+    {
+     "kind": "p",
+     "text": "The swing is now 0.6 V per side. With gm·ro = 20, two simple stages give about 40 dB, and a telescopic first stage gives about 66 dB."
+    },
+    {
+     "kind": "p",
+     "text": "The catch is that there are now two high-impedance nodes. Their poles each add up to 90° of phase, leaving very little margin in feedback. A capacitor Cc across the second stage fixes this. The Miller effect multiplies it by the second-stage gain, pushing the first pole down, while feedback around that stage pushes the output pole up (pole splitting):"
+    },
+    {
+     "kind": "eq",
+     "text": "ωu ≈ gm1/Cc, |p1| ≈ (1)/(R1 (gm2 R2) Cc), |p2| ≈ gm2/CL, z = +gm2/Cc"
+    },
+    {
+     "kind": "p",
+     "text": "(p2 assumes Cc and CL are much larger than the first-stage node capacitance.)"
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The output pole now involves the load, so ==yellow|gm2 must be large==. The right-half-plane zero, from feedforward through Cc, adds phase lag while lifting the gain:"
+    },
+    {
+     "kind": "eq",
+     "text": "PM ≈ 90° - atanωu/|p2| - atanωu/z"
+    },
+    {
+     "kind": "p",
+     "text": "Take GBW = 100 MHz, CL = 2 pF, Cc = 1 pF, so gm1 = 0.63 mS. A 60° margin needs gm2 ≈ 3.5 mS. At Vov = 0.15 V (gm = 2ID/Vov), that is about 260 µA in one second-stage branch against 94 µA of tail current. Slew rate is also set by the slower of the two nodes:"
+    },
+    {
+     "kind": "eq",
+     "text": "SR ≈ min ( Itail/Cc, (I2)/(Cc + CL) )"
+    },
+    {
+     "kind": "p",
+     "text": "Supply rejection also degrades at high frequency, and a fully differential version needs common-mode feedback that covers both stages."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** ==purple|Put a resistor Rz in series with Cc==. This moves the zero:"
+    },
+    {
+     "kind": "eq",
+     "text": "z = (1)/(Cc ( 1/gm2 - Rz ))"
+    },
+    {
+     "kind": "p",
+     "text": "Rz = 1/gm2 sends the zero to infinity, and a larger Rz brings it into the left half-plane, where it adds phase. The trade-off is tracking: Rz (often a triode MOSFET) must follow 1/gm2 over process and temperature."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** A two-stage op-amp buys swing and gain at low supply, and **==green|the price is current in the second stage to keep p2 beyond the unity-gain frequency==**."
+    }
+   ],
+   "check": {
+    "q": "For gm1 = 0.5 mS, Cc = 1 pF, gm2 = 4 mS and CL = 2 pF with no Rz, what are the GBW and phase margin?",
+    "a": "fu = gm1/(2π·Cc) ≈ 80 MHz, p2 is at about 318 MHz and the zero at about 637 MHz, so PM ≈ 90° − 14° − 7° ≈ 69°."
+   }
+  },
+  {
+   "id": "2026-12-13",
+   "number": 9,
+   "date": "13 Dec",
+   "title": "Gain-boosted (regulated) cascode",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a cascode OTA stops near (gm·ro)² gain, about 46 dB at gm·ro = 20"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "an auxiliary amplifier regulates the cascode source, multiplying output resistance by about its gain"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a pole-zero doublet, extra power and local loops to stabilise"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "output swing is still limited, which points to two-stage op-amps"
+    }
+   ],
+   "reference": {
+    "title": "gain-boosted cascode schematic",
+    "url": "http://class.ece.iastate.edu/ee435/lectures/EE%20435%20Lect%209%20Spring%202016.pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The telescopic and folded cascodes get their gain from one stage. With equal NMOS and PMOS output resistances, the best case is roughly:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av ≈ gm1 ( gm,n ro,n² || gm,p ro,p² )"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Take gm = 1 mS and ro = 20 kΩ. Each side gives 400 kΩ, so Av = 200, or 46 dB. A switched-capacitor stage with β = 0.5 and static error below half an LSB at 12 bits needs A of about 16,000, or 84 dB. You are ==pink|short by almost two orders of magnitude==. A triple cascode costs another Vov of headroom at each end, and longer channels cost speed."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the new circuit.** A cascode M2 raises output resistance because it resists changes at node X, the drain of the input device M1. Make it resist harder: an auxiliary amplifier compares X with a reference and drives the gate of M2. ==green|X is then held almost still==, and M2 behaves as if its gm were (1 + A_aux) times larger:"
+    },
+    {
+     "kind": "eq",
+     "text": "Rout ≈ (1 + Aaux) gm2 ro2 ro1"
+    },
+    {
+     "kind": "p",
+     "text": "With A_aux = 100 on both the NMOS and PMOS sides, each side reaches about 40 MΩ and Av is about 20,000 (86 dB). No device is added to the main stack, and the gain-bandwidth stays gm1/CL. The DC gain rises because the dominant pole moves down. Bult and Geelen's 1990 JSSC op-amp, with 90 dB DC gain, is the usual reference."
+    },
+    {
+     "kind": "p",
+     "text": "The simplest version uses one common-source transistor as the auxiliary amplifier. It holds X at a full VGS, which wastes about Vth of swing. A folded-cascode auxiliary amplifier (PMOS input for the NMOS side) can hold X just above Vov."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The boost fades as the auxiliary amplifier runs out of gain. This leaves a closely spaced pole and zero near its unity-gain frequency. A Bode plot hardly shows it, but ==yellow|a slow, small tail appears in the step response==. The common design window is:"
+    },
+    {
+     "kind": "eq",
+     "text": "β ωu < ωaux < ωp2"
+    },
+    {
+     "kind": "p",
+     "text": "Here ωu is the main amplifier's unity-gain frequency and ωp2 its non-dominant pole at X. Below the window, the doublet slows settling. Above it, the local loop can ring and often needs a capacitor at the gate of M2. You also pay power and area for the auxiliary amplifiers, and large steps can upset them, so they need time to recover."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Differential auxiliary amplifiers let one amplifier serve both halves of a fully differential stage. The price is that each one needs its own common-mode feedback. Boosting still cannot widen the output swing. The next topic, the two-stage Miller op-amp, ==purple|separates gain from swing but adds a pole== that must be compensated."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** Gain boosting ==green|buys DC gain with feedback instead of headroom==. Make the auxiliary amplifier fast enough to hide the doublet, but no faster."
+    },
+    {
+     "kind": "p",
+     "text": "Answer: fu = gm1/(2π·CL) ≈ 80 MHz, so β·fu ≈ 40 MHz. The pole at X is gm2/(2π·CX) ≈ 800 MHz. Choose between them, ==green|for example 100 to 200 MHz==."
+    }
+   ],
+   "check": {
+    "q": "For gm1 = gm2 = 1 mS, CL = 2 pF, capacitance at X of 200 fF and β = 0.5, what range should the auxiliary unity-gain frequency lie in?",
+    "a": ""
+   }
+  },
+  {
+   "id": "2026-12-12",
+   "number": 8,
+   "date": "12 Dec",
+   "title": "Folded cascode op-amp",
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "input common mode and output swing are locked together in one tall stack"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "fold the signal current into a complementary cascode branch, so the input pair's drain is no longer under the output"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "about twice the current, more noise, a little less gain and a lower second pole"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "gain boosting, to recover DC gain without stacking more devices"
+    }
+   ],
+   "reference": {
+    "title": "folded cascode op-amp schematic",
+    "url": "https://pallen.ece.gatech.edu/Academic/ECE_6412/Spring_2003/L140-SimpleOpAmps(2UP).pdf"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The starting point.** The telescopic cascode gets high gain from a single stage, with every device sharing one current:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av ≈ gm1 [ (gm ro²)n || (gm ro²)p ]"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** Five devices sit between the rails in the fully differential version. With VDD = 1.8 V and Vov = 0.2 V, ==pink|each output swings only VDD − 5Vov = 0.8 V==. The input device's drain also sits under its cascode, so shorting output to input for a unity-gain buffer leaves a usable window smaller than one Vth."
+    },
+    {
+     "kind": "p",
+     "text": "**Why the folded cascode was introduced.** Keep the NMOS input pair M1/M2, but ==green|send its signal current sideways into PMOS cascodes M7/M8==. PMOS sources M9/M10 at the top feed both the input device and the cascode branch, and an NMOS cascode load (M5/M6 over M3/M4) sits below. A current change in M1 is taken almost entirely by the low-impedance source of M7, so Gm is still about gm1:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av ≈ gm1 [ gm7 ro7 (ro1 || ro9) ] || [ gm5 ro5 ro3 ]"
+    },
+    {
+     "kind": "p",
+     "text": "The output stack is now four devices, and the input common mode can even exceed VDD:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vswing,side = VDD - 4Vov, Vin,CM,max = VDD - |Vov9| + VTH1"
+    },
+    {
+     "kind": "p",
+     "text": "With Vth = 0.45 V, each side now swings 1.0 V and the input can sit anywhere from 0.85 V to 2.05 V. As a buffer, input and output ranges overlap from 0.85 V to 1.4 V, set by voltages you can budget rather than by one bias window. A PMOS-input version does the mirror image and includes ground. This freedom of input level is the commonly given rationale for the topology."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** Current: if each cascode branch carries ISS/2, M9 and M10 must each carry ISS, so ==yellow|the total is 2ISS against ISS for the telescopic==. Gain: ro1 now shunts ro9 at the folding node. With gm = 1 mS and ro = 50 kΩ for every device (optimistic for M9, which carries double current), Rout falls from 1.25 MΩ to 0.83 MΩ, so gain drops from 62 dB to 58 dB. Noise: M3/M4 and M9/M10 now add to the input pair:"
+    },
+    {
+     "kind": "eq",
+     "text": "vn,in² ≈ 8kTγ/gm1 ( 1 + gm3/gm1 + gm9/gm1 )"
+    },
+    {
+     "kind": "p",
+     "text": "At equal Vov the bracket is about 1 + 1 + 2 = 4, roughly double the noise power of a telescopic with equal gm in input and load. Speed: the folding node collects capacitance from M1, M9 and M7 and is driven by a PMOS gm, so the non-dominant pole is lower:"
+    },
+    {
+     "kind": "eq",
+     "text": "GBW = (gm1)/(2π CL), p2 ≈ (gm7)/(2π CX)"
+    },
+    {
+     "kind": "p",
+     "text": "Also keep the M9/M10 current at or above ISS. Otherwise, during slewing the input pair can drag a folding node far down, and recovery is slow."
+    },
+    {
+     "kind": "p",
+     "text": "**What came next.** Gain is still only of order (gm·ro)², and short channels make that small. ==purple|Gain boosting wraps an auxiliary amplifier around each cascode==, raising the output resistance by roughly its gain with no extra device in the output stack (Bult and Geelen published a well-known 90 dB version in 1990). The trade-off is more power and a pole-zero doublet that can slow settling, so the auxiliary bandwidth must be placed carefully:"
+    },
+    {
+     "kind": "eq",
+     "text": "β ωu,main < ωu,aux < ωp2"
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|Folding spends current and noise to buy input range and output headroom==. Choose it when the common-mode levels matter, and stay telescopic when power, noise or speed matter most and the swing fits."
+    }
+   ],
+   "check": {
+    "q": "A single-ended-output folded cascode has ISS = 200 µA, 100 µA in each cascode branch, gm1 = 1 mS and CL = 2 pF. What are the total current (excluding bias), slew rate and GBW?",
+    "a": "400 µA total, SR = ISS/CL = 100 V/µs, and GBW = gm1/(2π·CL) ≈ 80 MHz."
+   }
+  },
   {
    "id": "2026-12-11",
    "number": 7,
@@ -590,6 +1817,71 @@
    "source": "Lesson 2",
    "q": "What sets the gain of a diode-connected-load stage?",
    "a": "The ratio gm1/gm2, i.e. a geometry ratio, so it is small and tracks the process."
+  },
+  {
+   "source": "Lesson 8",
+   "q": "A single-ended-output folded cascode has ISS = 200 µA, 100 µA in each cascode branch, gm1 = 1 mS and CL = 2 pF. What are the total current (excluding bias), slew rate and GBW?",
+   "a": "400 µA total, SR = ISS/CL = 100 V/µs, and GBW = gm1/(2π·CL) ≈ 80 MHz."
+  },
+  {
+   "source": "Lesson 9",
+   "q": "For gm1 = gm2 = 1 mS, CL = 2 pF, capacitance at X of 200 fF and β = 0.5, what range should the auxiliary unity-gain frequency lie in?",
+   "a": ""
+  },
+  {
+   "source": "Lesson 10",
+   "q": "For gm1 = 0.5 mS, Cc = 1 pF, gm2 = 4 mS and CL = 2 pF with no Rz, what are the GBW and phase margin?",
+   "a": "fu = gm1/(2π·Cc) ≈ 80 MHz, p2 is at about 318 MHz and the zero at about 637 MHz, so PM ≈ 90° − 14° − 7° ≈ 69°."
+  },
+  {
+   "source": "Lesson 11",
+   "q": "For gm1 = 200 µS, gm2 = 2 mS, Cc = 2 pF, CL = 6 pF and C1 = 0.2 pF, what Rz cancels p2, and what PM results?",
+   "a": "Rz = 500 Ω × (1 + 3) = 2 kΩ; GBW ≈ 16 MHz and p3 ≈ 400 MHz, so PM ≈ 88°."
+  },
+  {
+   "source": "Lesson 12",
+   "q": "For gm2 = 1 mS, C1 = 0.1 pF, CL = 2 pF and Cc = 0.5 pF, compare p2 for Miller with ideal Rz and for ideal indirect compensation.",
+   "a": ""
+  },
+  {
+   "source": "Lesson 13",
+   "q": "An output pair has IQ = 40 µA at Vov = 0.2 V (square law). What overdrive delivers 640 µA, and what bias would class A need?",
+   "a": ""
+  },
+  {
+   "source": "Lesson 14",
+   "q": "A differential stage has a 0.5 µA current mismatch and rout = 10 MΩ. With a CM loop gain of 100, what is the residual Vcm error?",
+   "a": "open loop it is 5 V; the loop divides by 1 + 100 = 101, leaving about 50 mV."
+  },
+  {
+   "source": "Lesson 15",
+   "q": "Redo the resistive example with R = 200 kΩ per side, gm = 2 mS and Ro = 1 MΩ. What are the gain and the loss versus the unloaded 66 dB?",
+   "a": "Ro || R = 167 kΩ, so Av = 2 mS × 167 kΩ ≈ 333 (50.5 dB), a loss of about 15.5 dB."
+  },
+  {
+   "source": "Lesson 16",
+   "q": "With N = 8 and VBE = 0.65 V at -2.0 mV/K, what K cancels the first-order slope, and what is Vref at 300 K?",
+   "a": "K = 2.0 mV/K / (0.0862 mV/K × 2.08) ≈ 11.2, so Vref ≈ 0.65 + 11.2 × 54 mV ≈ 1.25 V."
+  },
+  {
+   "source": "Lesson 17",
+   "q": "A beta multiplier uses K = 9 and R = 5 kΩ. What is gm1, and does it change if VDD goes from 1.8 V to 2.0 V?",
+   "a": "gm1 = 2(1 − 1/3)/5 kΩ = 267 µS, and to first order it does not change with VDD."
+  },
+  {
+   "source": "Lesson 18",
+   "q": "A PMOS LDO has Ron = 2 Ω and Vout = 1.2 V at 50 mA. What is the minimum Vin?",
+   "a": "the dropout is 50 mA × 2 Ω = 100 mV, so Vin(min) = 1.3 V, against 1.9 V for the NMOS follower."
+  },
+  {
+   "source": "Lesson 19",
+   "q": "With C = 10 fF and gm = 500 uS, how long does the latch take to go from 2 mV to 0.6 V?",
+   "a": "tau_reg = 10 fF / 500 uS = 20 ps, and t = 20 ps x ln(300) = 20 ps x 5.7 = about 114 ps."
+  },
+  {
+   "source": "Lesson 20",
+   "q": "A 7-stage ring has td = 30 ps per stage. What is its frequency?",
+   "a": "f = 1/(2·7·30 ps) = 1/(420 ps) = 2.38 GHz."
   }
  ],
  "formulas": [
@@ -640,6 +1932,58 @@
   {
    "source": "Lesson 7 · Telescopic",
    "t": "Av ≈ gm1 [(gm3 ro3 ro1) || (gm5 ro5 ro7)]"
+  },
+  {
+   "source": "Lesson 8 · Folded cascode op-amp",
+   "t": "Av ≈ gm1 [ (gm ro²)n || (gm ro²)p ]"
+  },
+  {
+   "source": "Lesson 9 · Gain-boosted (regulated) cas",
+   "t": "Av ≈ gm1 ( gm,n ro,n² || gm,p ro,p² )"
+  },
+  {
+   "source": "Lesson 10 · Two-stage Miller op-amp",
+   "t": "Av = gm1 R1 · gm2 R2, Vswing,side ≈ VDD - 2Vov"
+  },
+  {
+   "source": "Lesson 11 · Miller compensation with a n",
+   "t": "ωu ≈ gm1/Cc, |p2| ≈ gm2/CL, z = +gm2/Cc"
+  },
+  {
+   "source": "Lesson 12 · Cascode / indirect compensat",
+   "t": "|p2| ≈ (gm2)/(C1 + CL), ωu ≈ gm1/Cc"
+  },
+  {
+   "source": "Lesson 13 · Class-AB output stages",
+   "t": "SRout ≤ IQ/CL, ηmax,A = 25%, ηmax,B = π/4 ≈ 78.5%"
+  },
+  {
+   "source": "Lesson 14 · Fully differential op-amps a",
+   "t": "Vo,pp = VDD - 2Vov"
+  },
+  {
+   "source": "Lesson 15 · SC CMFB vs continuous-time C",
+   "t": "Av = gm Ro = 2 mS × 1 MΩ = 2000 (66 dB)"
+  },
+  {
+   "source": "Lesson 16 · Bandgap references",
+   "t": "(∂ VBE)/(∂ T) ≈ -2 mV/K"
+  },
+  {
+   "source": "Lesson 17 · Bias circuits (constant-gm, ",
+   "t": "Iref = (VDD - VGS)/(R), gm = √(2µ CoxW/L Iref)"
+  },
+  {
+   "source": "Lesson 18 · LDO topologies",
+   "t": "Vin,min = Vout + VGS = Vout + Vth + Vov"
+  },
+  {
+   "source": "Lesson 19 · Comparators and latch",
+   "t": "τamp = A0/(2π GBW) = 1000/(2π · 500 MHz) ≈ 318 ns"
+  },
+  {
+   "source": "Lesson 20 · Ring and LC oscillators (bas",
+   "t": "|A(jω0) β| ≥ 1, ∠ A(jω0)β = 360°"
   }
  ]
 }
