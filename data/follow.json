@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "categories": [
   {"id":"events","name":"Events and talks"},
   {"id":"news","name":"News and awards"},
@@ -11,7 +11,7 @@
   {"id":"research-day","cat":"events","title":"Microelectronics Research Day","why":"Yearly poster day with invited industry talks","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=730","latest":"Third edition held on 3 Feb: 250+ participants, 12 invited talks, 60 posters"},
   {"id":"be-seminar","cat":"events","title":"Biomedical Electronics seminar","why":"Regular seminar of the Bioelectronics section","url":"https://bioelectronics.tudelft.nl/Agenda/indextype.php?mi=9","latest":""},
   {"id":"ectm-agenda","cat":"events","title":"ECTM agenda","why":"Defences and colloquia from the components, technology and materials group","url":"https://ectm.tudelft.nl/Agenda/","latest":"Colloquium: Qinwen Fan, When Precision Meets Power"},
-  {"id":"dept-news","cat":"news","title":"Department news","why":"Awards, appointments, conference results","url":"https://microelectronics.tudelft.nl/News/","latest":"Record presence for the department at ISSCC 2026"},
+  {"id":"dept-news","cat":"news","title":"Department news","why":"Awards, appointments, conference results","url":"https://microelectronics.tudelft.nl/News/","latest":"Large investment in LatentWorlds (10 Dec 2026)"},
   {"id":"dept-archive","cat":"news","title":"News and agenda archive","why":"Everything older, in one list","url":"https://microelectronics.tudelft.nl/Archive","latest":""},
   {"id":"isscc-list","cat":"news","title":"ISSCC 2024 paper list","why":"Which papers the department presented, as a reading list","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=626","latest":""},
   {"id":"babaie-award","cat":"news","title":"Babaie, IEEE SSCS New Frontier Award","why":"RF, mm-wave and cryo-CMOS for quantum computing","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=679","latest":"Awarded at ISSCC 2025"},
