@@ -6,60 +6,452 @@
    "number": 7,
    "date": "11 Dec",
    "title": "Telescopic cascode op-amp",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a single-stage pair with resistor or mirror loads has gain of only gm·ro"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "five stacked devices leave about VDD − 5·Vov of swing"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "cascode both the input pair and the load, for gain of about (gm·ro)²"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "the folded cascode, which relaxes the stack"
+    }
+   ],
+   "reference": {
+    "title": "Cascode",
+    "url": "https://en.wikipedia.org/wiki/Cascode"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The idea.** Put a cascode on top of each input device, and a cascode in the PMOS load. Every node now sees a boosted resistance."
+    },
+    {
+     "kind": "p",
+     "text": "**Gain.** The NMOS side looks like gm3 ro3 ro1 and the PMOS side like gm5 ro5 ro7. The output is the parallel of the two:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av ≈ gm1 [ (gm3 ro3 ro1) || (gm5 ro5 ro7) ]"
+    },
+    {
+     "kind": "p",
+     "text": "With equal devices that is about **(gm·ro)² / 2**, often 60 to 80 dB in a single stage, and it is ==green|fast, because there are no internal low-frequency poles other than the cascode nodes.== It is also low power, since only one branch carries current."
+    },
+    {
+     "kind": "p",
+     "text": "**The stack.** From ground upwards there are five devices in series: tail, input pair, NMOS cascode, PMOS cascode and PMOS source. Each needs at least Vov:"
+    },
+    {
+     "kind": "eq",
+     "text": "Output swing per side ≈ VDD - 5 Vov"
+    },
+    {
+     "kind": "p",
+     "text": "==pink|At VDD = 1.2 V and Vov = 0.15 V that is only 0.45 V per side.== It is a poor fit for low supplies."
+    },
+    {
+     "kind": "p",
+     "text": "**The other limit.** The input and output common-mode voltages cannot be the same, because the input pair is under three more devices. ==yellow|So the telescopic op-amp cannot be used as a unity-gain buffer with full range.=="
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|The telescopic op-amp is the fastest, quietest and lowest-power high-gain stage, but it has the worst swing.== The folded cascode gives up some of that for much better range."
+    }
+   ],
+   "check": {
+    "q": "How many devices are stacked in the signal-path between ground and VDD in a telescopic cascode op-amp, and what does that do to the output swing?",
+    "a": "Five: tail, input pair, NMOS cascode, PMOS cascode and PMOS source. The swing per side is about VDD − 5·Vov."
+   }
   },
   {
    "id": "2026-12-10",
    "number": 6,
    "date": "10 Dec",
    "title": "Differential pair",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "single-ended stages pass supply noise and have even-order distortion"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "twice the devices, a tail source, and a limited input common-mode range"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a differential pair rejects common-mode and cancels even harmonics"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "stack cascodes on it: the telescopic op-amp"
+    }
+   ],
+   "reference": {
+    "title": "Differential amplifier",
+    "url": "https://en.wikipedia.org/wiki/Differential_amplifier"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**Why differential?** A single-ended stage amplifies supply ripple and substrate noise as much as the signal. A pair of matched devices sees the same disturbance on both sides, so it cancels at the differential output."
+    },
+    {
+     "kind": "p",
+     "text": "**The circuit.** Two matched transistors share a tail current ISS. The inputs steer the current between the branches."
+    },
+    {
+     "kind": "eq",
+     "text": "Id1 - Id2 ≈ gm Vid     (for small Vid)"
+    },
+    {
+     "kind": "eq",
+     "text": "Av,diff = -gm RD"
+    },
+    {
+     "kind": "p",
+     "text": "Each branch carries ISS/2, so gm = ISS / Vov applies to each device. ==green|Even-order harmonics cancel and the differential swing is twice a single-ended one.=="
+    },
+    {
+     "kind": "p",
+     "text": "**Linear range.** The current is fully steered when |Vid| reaches √2 Vov. A larger Vov makes the pair more linear but reduces its gm for a given current."
+    },
+    {
+     "kind": "p",
+     "text": "**Common-mode rejection.** With a tail resistance Rss, the common-mode gain is about -RD / (2 Rss), so:"
+    },
+    {
+     "kind": "eq",
+     "text": "CMRR ≈ 2 gm Rss"
+    },
+    {
+     "kind": "p",
+     "text": "==pink|An ideal tail source has infinite resistance, but a real transistor has only ro.== Mismatch between the two sides also converts common-mode into differential signal, and gives an input offset."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** ==yellow|The tail device eats Vov of headroom, so the input common-mode range is limited: it must stay above Vth + Vov, and below the load's limit.== An active mirror load gives gain gm1 (ro1 || ro3), but it takes one signal path as single-ended."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|The differential pair buys supply rejection and linearity with a tail device and some common-mode range.=="
+    }
+   ],
+   "check": {
+    "q": "A differential pair has ISS = 200 µA and each device has Vov = 0.2 V. What is gm per device, and what is |Vid| at full steering?",
+    "a": "Each device carries 100 µA, so gm = 2·ID / Vov = 2 × 100 µA / 0.2 V = 1 mS. Full steering at |Vid| = √2 × 0.2 V ≈ 0.28 V."
+   }
   },
   {
    "id": "2026-12-09",
    "number": 5,
    "date": "9 Dec",
    "title": "Wide-swing cascode mirror",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "the standard cascode mirror wastes Vth of swing, because M2's drain sits at a full Vgs"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "an extra bias branch and tighter matching"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "bias the cascode gate at Vth + 2·Vov instead of 2·Vgs"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "differential pairs, which need these mirrors as loads"
+    }
+   ],
+   "reference": {
+    "title": "Current mirror (cascode variants)",
+    "url": "https://en.wikipedia.org/wiki/Current_mirror"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The waste.** In the standard cascode mirror, M2's drain is forced to Vgs = Vth + Vov by the diode connection. It only needs Vov to stay saturated, so ==pink|about Vth of swing is thrown away.=="
+    },
+    {
+     "kind": "p",
+     "text": "**The idea.** Bias the cascode gate lower, just enough to put M2's drain at the edge of saturation. The gate must be at Vgs3 + Vov2, which is:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vb = Vth + 2 Vov"
+    },
+    {
+     "kind": "p",
+     "text": "**How it is built.** An extra diode-connected device carrying the same current, with **one quarter the aspect ratio**, has twice the overdrive, so its Vgs is exactly Vth + 2 Vov. That voltage is fed to the gate of the cascode device. A second bias branch sets up the reference."
+    },
+    {
+     "kind": "p",
+     "text": "**The result.** The output only needs to be above the cascode's overdrive plus M2's overdrive:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vout,min ≈ 2 Vov    (vs. Vth + 2 Vov)"
+    },
+    {
+     "kind": "p",
+     "text": "The output resistance is unchanged, rout ≈ gm3 ro3 ro2. ==green|The mirror keeps its cascode accuracy and recovers about 0.4 V of swing in a 1.2 V supply.=="
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** ==yellow|It needs an extra branch of current and sizing, and M2 now sits only just above triode, so there is little margin against process or temperature spread.== Designers usually add 50 to 100 mV of margin."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|Wide-swing cascode mirrors move the cascode bias lower to buy back swing.== They are the default load for low-voltage designs."
+    }
+   ],
+   "check": {
+    "q": "What does the wide-swing cascode mirror recover compared with the simple cascode mirror?",
+    "a": "Output swing. Vout,min drops from about Vth + 2·Vov to about 2·Vov, because the cascode gate is biased lower."
+   }
   },
   {
    "id": "2026-12-08",
    "number": 4,
    "date": "8 Dec",
    "title": "Cascode current mirror",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a simple mirror has rout = ro, so the copy depends on the output voltage"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "a cascode mirror loses about one Vth of output swing"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "stack a second device so rout is multiplied by about gm·ro"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "the wide-swing cascode mirror, which wins that headroom back"
+    }
+   ],
+   "reference": {
+    "title": "Cascode",
+    "url": "https://en.wikipedia.org/wiki/Cascode"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**The idea.** Put a second transistor M3 on top of the mirror device M2. Its source follows M2's drain, so the drain voltage of M2 hardly moves when the output moves."
+    },
+    {
+     "kind": "p",
+     "text": "**Output resistance.** Looking into M3, the resistance of M2 is boosted by the gain of M3:"
+    },
+    {
+     "kind": "eq",
+     "text": "rout ≈ gm3 ro3 ro2"
+    },
+    {
+     "kind": "p",
+     "text": "That is a factor of about gm·ro, often 20 to 50, more than the simple mirror. ==green|M2 now sees an almost constant VDS, so the copying error from channel-length modulation largely disappears.=="
+    },
+    {
+     "kind": "p",
+     "text": "**Biasing.** The standard cascode mirror uses two diode-connected devices stacked on the reference branch. Their gate voltage is about 2 Vgs, and that sets the drain of M2 to one Vgs."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** The output must stay above M2's drain voltage plus Vov3:"
+    },
+    {
+     "kind": "eq",
+     "text": "Vout,min = Vgs + Vov = Vth + 2 Vov"
+    },
+    {
+     "kind": "p",
+     "text": "==pink|That is one full threshold voltage more than the simple mirror.== At 1.2 V supply with Vth = 0.4 V and Vov = 0.2 V, the output can only go down to 0.8 V, so the usable swing is almost halved."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|Cascoding multiplies rout by gm·ro at the price of about a Vth of headroom.== Lesson 5 shows how to claim most of that headroom back."
+    }
+   ],
+   "check": {
+    "q": "Why does cascoding raise a mirror's output resistance, and what does it cost?",
+    "a": "The stacked device multiplies rout by about gm·ro, giving rout ≈ gm3·ro3·ro2. It costs about one threshold voltage of output headroom."
+   }
   },
   {
    "id": "2026-12-07",
    "number": 3,
    "date": "7 Dec",
    "title": "Simple current mirror",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "rout is only ro, so Iout changes with the output voltage"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "mismatch in Vth and in VDS gives a copying error of several percent"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "stack a cascode device on top to lift rout"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "the cascode current mirror"
+    }
+   ],
+   "reference": {
+    "title": "Current mirror",
+    "url": "https://en.wikipedia.org/wiki/Current_mirror"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**Why we need it.** Analog circuits need many copies of a stable reference current. A current mirror gives them without a resistor for each branch."
+    },
+    {
+     "kind": "p",
+     "text": "**How it works.** M1 is diode-connected and carries Iref, so it sets Vgs. M2 shares that Vgs, so its current is the same scaled by the aspect ratios:"
+    },
+    {
+     "kind": "eq",
+     "text": "Iout = Iref (W/L)2 / (W/L)1"
+    },
+    {
+     "kind": "p",
+     "text": "**The problem.** The ideal formula assumes both devices are in saturation with the same VDS. In reality M1 has VDS1 = Vgs, and M2 sits at whatever the output is, so channel-length modulation matters:"
+    },
+    {
+     "kind": "eq",
+     "text": "Iout / Iref = (W/L)2 / (W/L)1 × (1 + λ VDS2) / (1 + λ VDS1)"
+    },
+    {
+     "kind": "p",
+     "text": "The output resistance is only ro2. ==pink|A 0.3 V change at the output with λ = 0.1 per volt already moves the copy by about 3 %.== A load that swings by volts makes it worse."
+    },
+    {
+     "kind": "p",
+     "text": "**Other limits.** ==yellow|Threshold mismatch and the low overdrive voltage give a systematic error as well.== A larger Vov helps matching, but it also raises the minimum output voltage, which is Vov2 for this mirror."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|A simple mirror is cheap and has the best swing, but its rout = ro2 makes it a poor current source.== The usual fix is to cascode it."
+    }
+   ],
+   "check": {
+    "q": "A simple mirror has Iref = 20 µA and (W/L)2 / (W/L)1 = 4. Ignoring channel-length modulation, what is Iout?",
+    "a": "20 µA × 4 = 80 µA"
+   }
   },
   {
    "id": "2026-12-06",
    "number": 2,
    "date": "6 Dec",
    "title": "Diode-connected and active loads",
-   "highlights": [],
-   "reference": null,
-   "blocks": [],
-   "check": null
+   "highlights": [
+    {
+     "label": "Drawback",
+     "color": "pink",
+     "text": "a diode-connected load gives a small, geometry-set gain and wastes one Vgs of headroom"
+    },
+    {
+     "label": "Cost",
+     "color": "yellow",
+     "text": "an NMOS diode load also suffers body effect, which lowers its gm"
+    },
+    {
+     "label": "Fix",
+     "color": "green",
+     "text": "a PMOS current source with a fixed gate bias, giving Av = -gm1(ro1||ro2)"
+    },
+    {
+     "label": "Next",
+     "color": "purple",
+     "text": "current mirrors, which create that bias current"
+    }
+   ],
+   "reference": {
+    "title": "Common source amplifier",
+    "url": "https://en.wikipedia.org/wiki/Common_source"
+   },
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "**Why not a resistor?** Lesson 1 showed that a resistor load trades gain directly against swing. A transistor can act as a load that costs far less headroom."
+    },
+    {
+     "kind": "p",
+     "text": "**Option 1: diode-connected load.** Tie the gate of M2 to its drain. Small-signal, it looks like a resistor of value 1/gm2 (in parallel with ro2)."
+    },
+    {
+     "kind": "eq",
+     "text": "Av = -gm1 / gm2 = -sqrt( (µn (W/L)1) / (µp (W/L)2) )"
+    },
+    {
+     "kind": "p",
+     "text": "The gain depends only on a **geometry ratio**, so it tracks process and temperature well. ==pink|But it is small, typically 3 to 10, unless the load is made very narrow and the input device very wide.== The load also drops a full Vgs = Vth + Vov, so ==yellow|the output cannot get closer than Vth + Vov to the rail==."
+    },
+    {
+     "kind": "p",
+     "text": "**Body effect.** With an NMOS diode load the source is not at the bulk, so the threshold rises with the output. The load conductance becomes gm2 (1 + η), and the gain falls to about -gm1 / (gm2 (1 + η))."
+    },
+    {
+     "kind": "p",
+     "text": "**Option 2: current-source load.** Bias the gate of the PMOS M2 with a fixed voltage so that it simply supplies ID. Now the load looks like ro2:"
+    },
+    {
+     "kind": "eq",
+     "text": "Av = -gm1 (ro1 || ro2)"
+    },
+    {
+     "kind": "p",
+     "text": "==green|The DC drop across the load can be as small as Vov2, yet its small-signal resistance is huge.== That is the stage the analog CMOS toolbox is built on."
+    },
+    {
+     "kind": "p",
+     "text": "**The cost.** Two current sources now fight over one node, so the output DC level is set by their tiny difference. ==yellow|Nothing fixes it without feedback== (a bias loop or CMFB), and the gain is still limited to the intrinsic value of one transistor."
+    },
+    {
+     "kind": "p",
+     "text": "**Takeaway.** ==green|A diode-connected load is robust but weak; a current-source load is strong but needs feedback to set its operating point.=="
+    }
+   ],
+   "check": {
+    "q": "A diode-connected PMOS load has gm2 = 0.5 mS and the NMOS input device has gm1 = 2 mS. Ignoring body effect and ro, what is |Av|?",
+    "a": "gm1 / gm2 = 2 / 0.5 = 4"
+   }
   },
   {
    "id": "2026-12-05",
@@ -178,6 +570,26 @@
    "source": "Lesson 5",
    "q": "What does the wide-swing cascode mirror recover compared with the simple cascode mirror?",
    "a": "Output swing. The minimum output voltage falls from about Vth + 2·Vov to about 2·Vov, because the cascode gate is biased lower."
+  },
+  {
+   "source": "Lesson 3",
+   "q": "Why is a simple current mirror a poor current source for a large output swing?",
+   "a": "Its output resistance is only ro2, so channel-length modulation makes Iout change by about λ·ΔVDS."
+  },
+  {
+   "source": "Lesson 6",
+   "q": "What limits the CMRR of a differential pair?",
+   "a": "The finite output resistance of the tail source and any device mismatch. CMRR ≈ 2·gm·Rss."
+  },
+  {
+   "source": "Lesson 7",
+   "q": "Why can a telescopic op-amp not be used as a unity-gain buffer with full range?",
+   "a": "The input pair is stacked below the cascodes, so the input common-mode level must sit well below the output level."
+  },
+  {
+   "source": "Lesson 2",
+   "q": "What sets the gain of a diode-connected-load stage?",
+   "a": "The ratio gm1/gm2, i.e. a geometry ratio, so it is small and tracks the process."
   }
  ],
  "formulas": [
@@ -208,6 +620,26 @@
   {
    "source": "Lesson 5 · Wide-swing cascode",
    "t": "Vout,min ≈ 2 Vov  (vs Vth + 2 Vov)"
+  },
+  {
+   "source": "Lesson 3 · Simple mirror",
+   "t": "Iout = Iref (W/L)2 / (W/L)1"
+  },
+  {
+   "source": "Lesson 5 · Bias",
+   "t": "Vb = Vth + 2 Vov"
+  },
+  {
+   "source": "Lesson 6 · Diff pair",
+   "t": "CMRR ≈ 2 gm Rss"
+  },
+  {
+   "source": "Lesson 6 · Linear range",
+   "t": "|Vid| < √2 Vov"
+  },
+  {
+   "source": "Lesson 7 · Telescopic",
+   "t": "Av ≈ gm1 [(gm3 ro3 ro1) || (gm5 ro5 ro7)]"
   }
  ]
 }
