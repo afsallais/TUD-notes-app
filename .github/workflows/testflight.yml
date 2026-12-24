@@ -75,7 +75,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           mkdir -p ~/private_keys
-          printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          echo "key file lines: $(wc -l < ~/private_keys/AuthKey_${ASC_KEY_ID}.p8), carriage returns in secret: $(printf '%s' "$ASC_KEY_P8" | tr -cd '\r' | wc -c | tr -d ' ')"
 
       - name: Note development certificates before the build
         continue-on-error: true
