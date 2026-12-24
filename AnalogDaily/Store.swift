@@ -19,6 +19,7 @@ final class Store {
     var state = UserState()
     var syncing = false
     var lastSync: Date?
+    var syncFailed = false
 
     /// Raw files of the feed branch. The bundled copies are used until a download succeeds.
     static let feedBase = URL(string: "https://raw.githubusercontent.com/afsallais/TUD-notes-app/main/data/")!
@@ -123,7 +124,9 @@ final class Store {
         if let newF { faculty = newF }
         if let newP { papers = newP }
         if let newW { follow = newW }
-        if newL != nil || newF != nil || newP != nil || newW != nil { lastSync = Date() }
+        let any = newL != nil || newF != nil || newP != nil || newW != nil
+        if any { lastSync = Date() }
+        syncFailed = !any
     }
 
     private static func download<T: Decodable>(_ name: String) async -> T? {

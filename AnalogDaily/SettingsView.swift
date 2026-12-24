@@ -51,7 +51,9 @@ struct SettingsView: View {
                         }
                     }
                 } footer: {
-                    if let last = store.lastSync {
+                    if store.syncFailed {
+                        Text("Couldn't reach the data feed. Check your connection and try again. Showing the data that shipped with the app.")
+                    } else if let last = store.lastSync {
                         Text("Last synced \(last.formatted(date: .abbreviated, time: .shortened)).")
                     } else {
                         Text("Showing the data that shipped with the app.")
