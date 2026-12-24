@@ -1,0 +1,365 @@
+{
+ "papers": [
+  {
+   "id": "p1",
+   "title": "An Amplitude-Programmable Energy-Recycling High-Voltage Resonant Pulser for Battery-Powered Ultrasound Devices",
+   "venue": "IEEE JSSC, 2025",
+   "who": [
+    128
+   ],
+   "tags": [
+    "Ultrasound",
+    "Power"
+   ],
+   "rec": "uuid:5701ac96-1414-4cf1-bf20-b5b7ca350c68",
+   "doi": "10.1109/JSSC.2024.3494536",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:5701ac96-1414-4cf1-bf20-b5b7ca350c68",
+    "doi": "https://doi.org/10.1109/JSSC.2024.3494536"
+   }
+  },
+  {
+   "id": "p2",
+   "title": "A 2000-volumes/s 3-D Ultrasound Probe With Monolithically-Integrated 23×23-mm² 4096-Element CMUT Array",
+   "venue": "IEEE JSSC, 2025",
+   "who": [
+    128
+   ],
+   "tags": [
+    "Ultrasound",
+    "Bio-readout"
+   ],
+   "rec": "uuid:cbb42727-33bd-4a2a-883c-abe6fae8d1b3",
+   "doi": "10.1109/JSSC.2025.3534087",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:cbb42727-33bd-4a2a-883c-abe6fae8d1b3",
+    "doi": "https://doi.org/10.1109/JSSC.2025.3534087"
+   }
+  },
+  {
+   "id": "p3",
+   "title": "A Bias-Flip Rectifier With Duty-Cycle-Based MPPT for Piezoelectric Energy Harvesting",
+   "venue": "IEEE JSSC, 2024",
+   "who": [
+    725,
+    6
+   ],
+   "tags": [
+    "Energy harvesting",
+    "Power"
+   ],
+   "rec": "uuid:f70a4d52-a8fb-4e4c-b9cd-0be7c1f482dc",
+   "doi": "10.1109/JSSC.2023.3313733",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:f70a4d52-a8fb-4e4c-b9cd-0be7c1f482dc",
+    "doi": "https://doi.org/10.1109/JSSC.2023.3313733"
+   }
+  },
+  {
+   "id": "p4",
+   "title": "A Programmable-Gain Floating Inverter Low-Noise Amplifier for Ultrasound Imaging Analog Frontends",
+   "venue": "IEEE ISCAS, 2025",
+   "who": [
+    628
+   ],
+   "tags": [
+    "Bio-readout",
+    "Ultrasound"
+   ],
+   "rec": "uuid:4e1f644b-4427-4b80-b743-ec3f5cd21d40",
+   "doi": "10.1109/ISCAS56072.2025.11043193",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:4e1f644b-4427-4b80-b743-ec3f5cd21d40",
+    "doi": "https://doi.org/10.1109/ISCAS56072.2025.11043193"
+   }
+  },
+  {
+   "id": "p5",
+   "title": "A 74fs-Jitter, -59dBc-Spur Fractional-N DPLL Using a Supply-Resilient Time-Amplifying Dual-Ramp DTC",
+   "venue": "ISSCC, 2026",
+   "who": [
+    277,
+    484
+   ],
+   "tags": [
+    "PLL",
+    "RF / mm-wave"
+   ],
+   "rec": "uuid:443a96ae-ce17-4813-98c4-f3ab5ae92d84",
+   "doi": "10.1109/ISSCC49663.2026.11409328",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:443a96ae-ce17-4813-98c4-f3ab5ae92d84",
+    "doi": "https://doi.org/10.1109/ISSCC49663.2026.11409328"
+   }
+  },
+  {
+   "id": "p6",
+   "title": "A 0.028-mm² 32-MHz RC Frequency Reference With an Inaccuracy of ±900 ppm From -40 °C to 125 °C",
+   "venue": "IEEE JSSC, 2025",
+   "who": [
+    6
+   ],
+   "tags": [
+    "Frequency reference",
+    "Sensors"
+   ],
+   "rec": "uuid:672955d9-85ac-401e-be2e-0061181d0093",
+   "doi": "10.1109/JSSC.2025.3530944",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:672955d9-85ac-401e-be2e-0061181d0093",
+    "doi": "https://doi.org/10.1109/JSSC.2025.3530944"
+   }
+  },
+  {
+   "id": "p7",
+   "title": "A -102.2dB THD+N, 92% Efficiency, 1.08mW Idle Power Digital-Input Class-D Amplifier",
+   "venue": "ISSCC, 2026",
+   "who": [
+    856
+   ],
+   "tags": [
+    "Class-D",
+    "Audio"
+   ],
+   "rec": "uuid:7f04f546-54ec-4bf3-853b-d33d40820c13",
+   "doi": "10.1109/ISSCC49663.2026.11409038",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:7f04f546-54ec-4bf3-853b-d33d40820c13",
+    "doi": "https://doi.org/10.1109/ISSCC49663.2026.11409038"
+   }
+  },
+  {
+   "id": "p8",
+   "title": "A 40.68-MHz Fully-Integrated Voltage/Current-Mode Dual-Output PMU for Wireless Neural Implants",
+   "venue": "IEEE TBCAS, 2025",
+   "who": [
+    4,
+    690,
+    725
+   ],
+   "tags": [
+    "Neural",
+    "Power"
+   ],
+   "rec": "uuid:eb7f33a3-ad95-4990-9aa5-e6a576f03b1f",
+   "doi": "10.1109/TBCAS.2025.3591228",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:eb7f33a3-ad95-4990-9aa5-e6a576f03b1f",
+    "doi": "https://doi.org/10.1109/TBCAS.2025.3591228"
+   }
+  },
+  {
+   "id": "p9",
+   "title": "A Bidirectional Neuromodulation Chipset With Algorithm-Aware AFE Optimization and High-Voltage-Compliant Stimulation",
+   "venue": "IEEE JSSC, 2026",
+   "who": [
+    690
+   ],
+   "tags": [
+    "Neural",
+    "Bio-readout"
+   ],
+   "rec": "uuid:44feb42a-3669-4c9f-a881-143370c4d1a1",
+   "doi": "10.1109/JSSC.2025.3650066",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:44feb42a-3669-4c9f-a881-143370c4d1a1",
+    "doi": "https://doi.org/10.1109/JSSC.2025.3650066"
+   }
+  },
+  {
+   "id": "p10",
+   "title": "An Ultrasound-Powering TX with Standing-Wave Peak Tracking for Brain Implants",
+   "venue": "ISSCC, 2026",
+   "who": [
+    940,
+    4
+   ],
+   "tags": [
+    "Neural",
+    "Power"
+   ],
+   "rec": "uuid:45489a48-ec3e-436b-8a99-56936d66651b",
+   "doi": "10.1109/ISSCC49663.2026.11409335",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:45489a48-ec3e-436b-8a99-56936d66651b",
+    "doi": "https://doi.org/10.1109/ISSCC49663.2026.11409335"
+   }
+  },
+  {
+   "id": "p11",
+   "title": "A 120-MHz BW, 122-dBFS SFDR CT ΔΣ ADC With a Multi-Path Multi-Frequency Chopping Scheme",
+   "venue": "IEEE JSSC, 2024",
+   "who": [
+    501,
+    1021,
+    6
+   ],
+   "tags": [
+    "ADC"
+   ],
+   "file": "https://repository.tudelft.nl/file/File_ef901ca3-1a68-43b8-af6d-73c9af16b12d?preview=1",
+   "doi": "10.1109/JSSC.2024.3354574",
+   "links": {
+    "fullText": "https://repository.tudelft.nl/file/File_ef901ca3-1a68-43b8-af6d-73c9af16b12d?preview=1",
+    "doi": "https://doi.org/10.1109/JSSC.2024.3354574"
+   }
+  },
+  {
+   "id": "p12",
+   "title": "Chessboard FPA in 130-nm SiGe BiCMOS for High-Resolution Passive Terahertz Imaging",
+   "venue": "IEEE Journal of Microwaves, 2026",
+   "who": [
+    264,
+    25,
+    697
+   ],
+   "tags": [
+    "THz",
+    "RF / mm-wave"
+   ],
+   "rec": "uuid:7a948c21-c435-4753-bd17-07b4c133f270",
+   "doi": "10.1109/JMW.2026.3660185",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:7a948c21-c435-4753-bd17-07b4c133f270",
+    "doi": "https://doi.org/10.1109/JMW.2026.3660185"
+   }
+  },
+  {
+   "id": "p13",
+   "title": "A 4×Two-Way mm-Wave Doherty CMOS PA",
+   "venue": "IEEE TMTT, 2025",
+   "who": [
+    480,
+    26,
+    840
+   ],
+   "tags": [
+    "RF / mm-wave",
+    "PA"
+   ],
+   "rec": "uuid:13d8ea6f-e9f5-4b6b-9007-c0a7a8ff9106",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:13d8ea6f-e9f5-4b6b-9007-c0a7a8ff9106"
+   }
+  },
+  {
+   "id": "p14",
+   "title": "Inverted pyramid 3-axis silicon Hall-effect magnetic sensor with offset cancellation",
+   "venue": "Microsystems & Nanoengineering, 2025",
+   "who": [
+    857
+   ],
+   "tags": [
+    "Sensors"
+   ],
+   "rec": "uuid:c6436f28-66b8-406c-b626-872f5147f102",
+   "doi": "10.1038/s41378-025-00876-9",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:c6436f28-66b8-406c-b626-872f5147f102",
+    "doi": "https://doi.org/10.1038/s41378-025-00876-9"
+   }
+  },
+  {
+   "id": "p15",
+   "title": "Cryo-CMOS Bias-Voltage Generation and Demultiplexing at mK Temperatures for Large-Scale Arrays of Quantum Devices",
+   "venue": "IEEE Trans. Quantum Engineering, 2025",
+   "who": [
+    277
+   ],
+   "tags": [
+    "Cryo-CMOS",
+    "Quantum"
+   ],
+   "rec": "uuid:c1a5900f-4a4c-4360-89bc-d1e84ebb2cbc",
+   "doi": "10.1109/TQE.2025.3580377",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:c1a5900f-4a4c-4360-89bc-d1e84ebb2cbc",
+    "doi": "https://doi.org/10.1109/TQE.2025.3580377"
+   }
+  },
+  {
+   "id": "p16",
+   "title": "Bottom-Up and Top-Down Approaches for the Design of Neuromorphic Processing Systems",
+   "venue": "Proceedings of the IEEE, 2023",
+   "who": [
+    822
+   ],
+   "tags": [
+    "Neuromorphic"
+   ],
+   "file": "https://repository.tudelft.nl/file/File_0c97b895-5235-4bb6-a9f0-1c8ba92aa689",
+   "doi": "10.1109/JPROC.2023.3273520",
+   "links": {
+    "fullText": "https://repository.tudelft.nl/file/File_0c97b895-5235-4bb6-a9f0-1c8ba92aa689",
+    "doi": "https://doi.org/10.1109/JPROC.2023.3273520"
+   }
+  },
+  {
+   "id": "p17",
+   "title": "Biodegradable Microwave Cavity Resonator",
+   "venue": "IEEE Microwave and Wireless Technology Letters, 2025",
+   "who": [
+    801,
+    887
+   ],
+   "tags": [
+    "Biodegradable",
+    "RF / mm-wave"
+   ],
+   "rec": "uuid:0970c4f4-1153-4ad1-9e1a-0cf74fbc2fe8",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:0970c4f4-1153-4ad1-9e1a-0cf74fbc2fe8"
+   }
+  },
+  {
+   "id": "p18",
+   "title": "A PNP-Based Temperature Sensor With Continuous-Time Readout and ±0.1 °C (3σ) Inaccuracy From -55 °C to 125 °C",
+   "venue": "IEEE JSSC, 2025",
+   "who": [
+    6
+   ],
+   "tags": [
+    "Sensors"
+   ],
+   "doi": "10.1109/JSSC.2024.3402131",
+   "links": {
+    "doi": "https://doi.org/10.1109/JSSC.2024.3402131"
+   }
+  },
+  {
+   "id": "p19",
+   "title": "On the longevity and inherent hermeticity of silicon ICs: bare-die and PDMS-coated ICs after accelerated aging and implantation",
+   "venue": "Nature Communications, 2025",
+   "who": [
+    372
+   ],
+   "tags": [
+    "Neural",
+    "Implants"
+   ],
+   "url": "https://microelectronics.tudelft.nl/News/indexitem.php?mi=675",
+   "urlLabel": "Department news item",
+   "links": {
+    "other": "https://microelectronics.tudelft.nl/News/indexitem.php?mi=675"
+   }
+  },
+  {
+   "id": "p20",
+   "title": "Using Image Quality Metrics to Optimize the Design of Integrated Medical Ultrasound ADCs",
+   "venue": "IEEE TUFFC, 2025",
+   "who": [
+    128
+   ],
+   "tags": [
+    "ADC",
+    "Ultrasound"
+   ],
+   "rec": "uuid:0105520e-8508-49d3-83a0-e045eda35d48",
+   "doi": "10.1109/TUFFC.2025.3577258",
+   "links": {
+    "repository": "https://repository.tudelft.nl/record/uuid:0105520e-8508-49d3-83a0-e045eda35d48",
+    "doi": "https://doi.org/10.1109/TUFFC.2025.3577258"
+   }
+  }
+ ]
+}
