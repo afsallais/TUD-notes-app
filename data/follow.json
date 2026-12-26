@@ -1,24 +1,127 @@
 {
- "asOf": "2026-12-25",
+ "asOf": "2026-12-26",
  "categories": [
-  {"id":"events","name":"Events and talks"},
-  {"id":"news","name":"News and awards"},
-  {"id":"groups","name":"Research group pages"},
-  {"id":"papers","name":"Publications"}
+  {
+   "id": "events",
+   "name": "Events and talks"
+  },
+  {
+   "id": "news",
+   "name": "News and awards"
+  },
+  {
+   "id": "groups",
+   "name": "Research group pages"
+  },
+  {
+   "id": "papers",
+   "name": "Publications"
+  }
  ],
  "items": [
-  {"id":"dept-agenda","cat":"events","title":"Department agenda","why":"PhD defences, MSc thesis presentations, colloquia","url":"https://microelectronics.tudelft.nl/Agenda/","latest":"Colloquium: Masoud Babaie, 29 Jan 2026"},
-  {"id":"research-day","cat":"events","title":"Microelectronics Research Day","why":"Yearly poster day with invited industry talks","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=730","latest":"Third edition held on 3 Feb: 250+ participants, 12 invited talks, 60 posters"},
-  {"id":"be-seminar","cat":"events","title":"Biomedical Electronics seminar","why":"Regular seminar of the Bioelectronics section","url":"https://bioelectronics.tudelft.nl/Agenda/indextype.php?mi=9","latest":""},
-  {"id":"ectm-agenda","cat":"events","title":"ECTM agenda","why":"Defences and colloquia from the components, technology and materials group","url":"https://ectm.tudelft.nl/Agenda/","latest":"Colloquium: Qinwen Fan, When Precision Meets Power"},
-  {"id":"dept-news","cat":"news","title":"Department news","why":"Awards, appointments, conference results","url":"https://microelectronics.tudelft.nl/News/","latest":"Large investment in LatentWorlds (10 Dec 2026)"},
-  {"id":"dept-archive","cat":"news","title":"News and agenda archive","why":"Everything older, in one list","url":"https://microelectronics.tudelft.nl/Archive","latest":""},
-  {"id":"isscc-list","cat":"news","title":"ISSCC 2024 paper list","why":"Which papers the department presented, as a reading list","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=626","latest":""},
-  {"id":"babaie-award","cat":"news","title":"Babaie, IEEE SSCS New Frontier Award","why":"RF, mm-wave and cryo-CMOS for quantum computing","url":"https://microelectronics.tudelft.nl/News/indexitem.php?mi=679","latest":"Awarded at ISSCC 2025"},
-  {"id":"ei","cat":"groups","title":"Electronic Instrumentation news","why":"Precision analog, sensors, ultrasound, power management, Class-D","url":"https://ei.tudelft.nl/Archive","latest":""},
-  {"id":"elca","cat":"groups","title":"ELCA news","why":"RF and mm-wave circuits, cryo-CMOS, AI hardware","url":"https://elca.tudelft.nl/Archive","latest":""},
-  {"id":"be","cat":"groups","title":"Bioelectronics news","why":"Implants, neural interfaces, wearable medical circuits","url":"https://bioelectronics.tudelft.nl/News","latest":"Neural implant durability published in Nature Communications"},
-  {"id":"ectm","cat":"groups","title":"ECTM news","why":"Reliability, packaging, MEMS and materials","url":"https://ectm.tudelft.nl/News","latest":""},
-  {"id":"pubs","cat":"papers","title":"Department publications","why":"Search all papers by author","url":"https://microelectronics.tudelft.nl/Publications/","latest":""}
+  {
+   "id": "dept-agenda",
+   "cat": "events",
+   "title": "Department agenda",
+   "why": "PhD defences, MSc thesis presentations, colloquia",
+   "url": "https://microelectronics.tudelft.nl/Agenda/",
+   "latest": "Colloquium: Masoud Babaie, 29 Jan 2026"
+  },
+  {
+   "id": "research-day",
+   "cat": "events",
+   "title": "Microelectronics Research Day",
+   "why": "Yearly poster day with invited industry talks",
+   "url": "https://microelectronics.tudelft.nl/News/indexitem.php?mi=730",
+   "latest": "Third edition held on 3 Feb: 250+ participants, 12 invited talks, 60 posters"
+  },
+  {
+   "id": "be-seminar",
+   "cat": "events",
+   "title": "Biomedical Electronics seminar",
+   "why": "Regular seminar of the Bioelectronics section",
+   "url": "https://bioelectronics.tudelft.nl/Agenda/indextype.php?mi=9",
+   "latest": ""
+  },
+  {
+   "id": "ectm-agenda",
+   "cat": "events",
+   "title": "ECTM agenda",
+   "why": "Defences and colloquia from the components, technology and materials group",
+   "url": "https://ectm.tudelft.nl/Agenda/",
+   "latest": "Colloquium: Qinwen Fan, When Precision Meets Power"
+  },
+  {
+   "id": "dept-news",
+   "cat": "news",
+   "title": "Department news",
+   "why": "Awards, appointments, conference results",
+   "url": "https://microelectronics.tudelft.nl/News/",
+   "latest": "Large investment in LatentWorlds (10 Dec 2026)"
+  },
+  {
+   "id": "dept-archive",
+   "cat": "news",
+   "title": "News and agenda archive",
+   "why": "Everything older, in one list",
+   "url": "https://microelectronics.tudelft.nl/Archive",
+   "latest": "EUSIPCO 2026 3-Minute Thesis Awards (14 Sep 2026)"
+  },
+  {
+   "id": "isscc-list",
+   "cat": "news",
+   "title": "ISSCC 2024 paper list",
+   "why": "Which papers the department presented, as a reading list",
+   "url": "https://microelectronics.tudelft.nl/News/indexitem.php?mi=626",
+   "latest": ""
+  },
+  {
+   "id": "babaie-award",
+   "cat": "news",
+   "title": "Babaie, IEEE SSCS New Frontier Award",
+   "why": "RF, mm-wave and cryo-CMOS for quantum computing",
+   "url": "https://microelectronics.tudelft.nl/News/indexitem.php?mi=679",
+   "latest": "Awarded at ISSCC 2025"
+  },
+  {
+   "id": "ei",
+   "cat": "groups",
+   "title": "Electronic Instrumentation news",
+   "why": "Precision analog, sensors, ultrasound, power management, Class-D",
+   "url": "https://ei.tudelft.nl/Archive",
+   "latest": ""
+  },
+  {
+   "id": "elca",
+   "cat": "groups",
+   "title": "ELCA news",
+   "why": "RF and mm-wave circuits, cryo-CMOS, AI hardware",
+   "url": "https://elca.tudelft.nl/Archive",
+   "latest": ""
+  },
+  {
+   "id": "be",
+   "cat": "groups",
+   "title": "Bioelectronics news",
+   "why": "Implants, neural interfaces, wearable medical circuits",
+   "url": "https://bioelectronics.tudelft.nl/News",
+   "latest": "Neural implant durability published in Nature Communications"
+  },
+  {
+   "id": "ectm",
+   "cat": "groups",
+   "title": "ECTM news",
+   "why": "Reliability, packaging, MEMS and materials",
+   "url": "https://ectm.tudelft.nl/News",
+   "latest": "Congratulations Class of 2026 (10 Sep 2026)"
+  },
+  {
+   "id": "pubs",
+   "cat": "papers",
+   "title": "Department publications",
+   "why": "Search all papers by author",
+   "url": "https://microelectronics.tudelft.nl/Publications/",
+   "latest": ""
+  }
  ]
 }
