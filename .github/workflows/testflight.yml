@@ -24,6 +24,18 @@ jobs:
     outputs:
       ready: ${{ steps.secrets.outputs.ready }}
     steps:
+      - name: Check the secret formats (prints lengths only, never values)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          echo "APPLE_TEAM_ID length: ${#TEAM} (expected 10)"
+          echo "ASC_KEY_ID length: ${#KEY} (expected 10)"
+          echo "ASC_ISSUER_ID length: ${#ISSUER} (expected 36, with dashes)"
+          echo "ASC_KEY_P8 first line: $(printf '%s' "$P8" | head -1 | cut -c1-40)"
+          echo "ASC_KEY_P8 line count: $(printf '%s\n' "$P8" | wc -l | tr -d ' ') (expected 3 to 5)"
       - id: secrets
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
@@ -63,7 +75,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           mkdir -p ~/private_keys
-          printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          echo "key file lines: $(wc -l < ~/private_keys/AuthKey_${ASC_KEY_ID}.p8), carriage returns in secret: $(printf '%s' "$ASC_KEY_P8" | tr -cd '\r' | wc -c | tr -d ' ')"
 
       - name: Note development certificates before the build
         continue-on-error: true
