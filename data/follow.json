@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "categories": [
   {
    "id": "events",
@@ -89,7 +89,7 @@
    "title": "Electronic Instrumentation news",
    "why": "Precision analog, sensors, ultrasound, power management, Class-D",
    "url": "https://ei.tudelft.nl/Archive",
-   "latest": ""
+   "latest": "Record presence for the department at ISSCC 2026 (27 Feb 2026)"
   },
   {
    "id": "elca",
@@ -105,7 +105,7 @@
    "title": "Bioelectronics news",
    "why": "Implants, neural interfaces, wearable medical circuits",
    "url": "https://bioelectronics.tudelft.nl/News",
-   "latest": "Neural implant durability published in Nature Communications"
+   "latest": "Congratulations Class of 2026 (10 Sep 2026)"
   },
   {
    "id": "ectm",
